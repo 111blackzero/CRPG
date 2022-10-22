@@ -33,27 +33,74 @@ bool init(SDL_Window*& gWindow, SDL_Surface*& gScreenSurface)
 	return success;
 }
 
-bool loadMedia(SDL_Surface*& gHelloWorld, const char* fileName)
+SDL_Surface* loadSurface(std::string path)
+{
+	//Load image at specified path
+	SDL_Surface* loadedSurface = SDL_LoadBMP(path.c_str());
+	if (loadedSurface == NULL)
+	{
+		printf("Unable to load image %s! SDL Error: %s\n", path.c_str(), SDL_GetError());
+	}
+
+	return loadedSurface;
+}
+
+bool loadMedia(SDL_Surface** gKeyPressSurfaces)
 {
 	//Loading success flag
 	bool success = true;
 
-	//Load splash image
-	gHelloWorld = SDL_LoadBMP(fileName);
-	if (gHelloWorld == NULL)
+	//Load default surface
+	gKeyPressSurfaces[KEY_PRESS_SURFACE_DEFAULT] = loadSurface("resources/04/press.bmp");
+	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_DEFAULT] == NULL)
 	{
-		printf("Unable to load image %s! SDL Error: %s\n", fileName, SDL_GetError());
+		printf("Failed to load default image!\n");
+		success = false;
+	}
+
+	//Load up surface
+	gKeyPressSurfaces[KEY_PRESS_SURFACE_UP] = loadSurface("resources/04/up.bmp");
+	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_UP] == NULL)
+	{
+		printf("Failed to load up image!\n");
+		success = false;
+	}
+
+	//Load down surface
+	gKeyPressSurfaces[KEY_PRESS_SURFACE_DOWN] = loadSurface("resources/04/down.bmp");
+	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_DOWN] == NULL)
+	{
+		printf("Failed to load down image!\n");
+		success = false;
+	}
+
+	//Load left surface
+	gKeyPressSurfaces[KEY_PRESS_SURFACE_LEFT] = loadSurface("resources/04/left.bmp");
+	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_LEFT] == NULL)
+	{
+		printf("Failed to load left image!\n");
+		success = false;
+	}
+
+	//Load right surface
+	gKeyPressSurfaces[KEY_PRESS_SURFACE_RIGHT] = loadSurface("resources/04/right.bmp");
+	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_RIGHT] == NULL)
+	{
+		printf("Failed to load right image!\n");
 		success = false;
 	}
 
 	return success;
 }
 
-void close(SDL_Surface*& gHelloWorld, SDL_Window*& gWindow)
+void close(SDL_Surface** gKeyPressSurfaces, SDL_Window*& gWindow)
 {
-	//Deallocate surface
-	SDL_FreeSurface(gHelloWorld);
-	gHelloWorld = NULL;
+	//Deallocate surfaces
+	for (int i = 0; i < KEY_PRESS_SURFACE_TOTAL; ++i)
+	{
+		SDL_FreeSurface(gKeyPressSurfaces[i]);
+		gKeyPressSurfaces[i] = NULL;
+	}
 
 	//Destroy window
 	SDL_DestroyWindow(gWindow);
@@ -71,8 +118,11 @@ int main(int argc, char* args[])
 	//The surface contained by the window
 	SDL_Surface* gScreenSurface = NULL;
 
-	//The image we will load and show on the screen
-	SDL_Surface* gHelloWorld = NULL;
+	//The images that correspond to a keypress
+	SDL_Surface* gKeyPressSurfaces[KEY_PRESS_SURFACE_TOTAL];
+
+	//Current displayed image
+	SDL_Surface* gCurrentSurface = NULL;
 
 	//Start up SDL and create window
 	if (!init(gWindow, gScreenSurface))
@@ -82,18 +132,20 @@ int main(int argc, char* args[])
 	else
 	{
 		//Load media
-		if (!loadMedia(gHelloWorld, "./resources/02/hello_world.bmp"))
+		if (!loadMedia(gKeyPressSurfaces))
 		{
 			printf("Failed to load media!\n");
 		}
 		else
 		{
-
 			//Main loop flag
 			bool quit = false;
 
 			//Event handler
 			SDL_Event e;
+
+			//Set default current surface
+			gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_DEFAULT];
 
 			//While application is running
 			while (!quit)
@@ -105,9 +157,37 @@ int main(int argc, char* args[])
 					{
 						quit = true;
 					}
-				}                
+					//User presses a key
+					else if (e.type == SDL_KEYDOWN)
+					{
+						//Select surfaces based on key press
+						switch (e.key.keysym.sym)
+						{
+						case SDLK_UP:
+							gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_UP];
+							break;
+
+						case SDLK_DOWN:
+							gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_DOWN];
+							break;
+
+						case SDLK_LEFT:
+							gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_LEFT];
+							break;
+
+						case SDLK_RIGHT:
+							gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_RIGHT];
+							break;
+
+						default:
+							gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_DEFAULT];
+							break;
+						}
+					}
+				}
+
 				//Apply the image
-				SDL_BlitSurface(gHelloWorld, NULL, gScreenSurface, NULL);
+				SDL_BlitSurface(gCurrentSurface, NULL, gScreenSurface, NULL);
 
 				//Update the surface
 				SDL_UpdateWindowSurface(gWindow);
@@ -116,7 +196,7 @@ int main(int argc, char* args[])
 	}
 
 	//Free resources and close SDL
-	close(gHelloWorld,gWindow);
+	close(gKeyPressSurfaces,gWindow);
 
 	return 0;
 }
