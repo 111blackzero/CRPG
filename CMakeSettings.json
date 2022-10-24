@@ -10,14 +10,7 @@
       "cmakeCommandArgs": "",
       "buildCommandArgs": "",
       "ctestCommandArgs": "",
-      "cmakeToolchain": "C:/dev/vcpkg/vcpkg/scripts/buildsystems/vcpkg.cmake",
-      "variables": [
-        {
-          "name": "sdl2_DIR",
-          "value": "C:/dev/SDL2/SDL2-2.24.1",
-          "type": "PATH"
-        }
-      ]
+      "cmakeToolchain": "C:/dev/vcpkg/vcpkg/scripts/buildsystems/vcpkg.cmake"
     }
   ]
 }
