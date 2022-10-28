@@ -33,25 +33,41 @@ bool init(SDL_Window*& gWindow, SDL_Surface*& gScreenSurface)
 	return success;
 }
 
-SDL_Surface* loadSurface(std::string path)
+SDL_Surface* loadSurface( std::string path, SDL_Surface* const& gScreenSurface)
 {
+
+	//The final optimized image
+	SDL_Surface* optimizedSurface = NULL;
 	//Load image at specified path
 	SDL_Surface* loadedSurface = SDL_LoadBMP(path.c_str());
 	if (loadedSurface == NULL)
 	{
 		printf("Unable to load image %s! SDL Error: %s\n", path.c_str(), SDL_GetError());
 	}
+	else
+	{
+		//Convert surface to screen format
+		optimizedSurface = SDL_ConvertSurface(loadedSurface, gScreenSurface->format, 0);
+		if (optimizedSurface == NULL)
+		{
+			printf("Unable to optimize image %s! SDL Error: %s\n", path.c_str(), SDL_GetError());
+		}
 
-	return loadedSurface;
+		//Get rid of old loaded surface
+		SDL_FreeSurface(loadedSurface);
+	}
+
+	return optimizedSurface;
 }
 
-bool loadMedia(SDL_Surface** gKeyPressSurfaces)
+
+bool loadMedia(SDL_Surface** gKeyPressSurfaces, SDL_Surface* const& gScreenSurface)
 {
 	//Loading success flag
 	bool success = true;
 
 	//Load default surface
-	gKeyPressSurfaces[KEY_PRESS_SURFACE_DEFAULT] = loadSurface("resources/04/press.bmp");
+	gKeyPressSurfaces[KEY_PRESS_SURFACE_DEFAULT] = loadSurface("resources/04/press.bmp",gScreenSurface);
 	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_DEFAULT] == NULL)
 	{
 		printf("Failed to load default image!\n");
@@ -59,7 +75,7 @@ bool loadMedia(SDL_Surface** gKeyPressSurfaces)
 	}
 
 	//Load up surface
-	gKeyPressSurfaces[KEY_PRESS_SURFACE_UP] = loadSurface("resources/04/up.bmp");
+	gKeyPressSurfaces[KEY_PRESS_SURFACE_UP] = loadSurface("resources/04/up.bmp", gScreenSurface);
 	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_UP] == NULL)
 	{
 		printf("Failed to load up image!\n");
@@ -67,7 +83,7 @@ bool loadMedia(SDL_Surface** gKeyPressSurfaces)
 	}
 
 	//Load down surface
-	gKeyPressSurfaces[KEY_PRESS_SURFACE_DOWN] = loadSurface("resources/04/down.bmp");
+	gKeyPressSurfaces[KEY_PRESS_SURFACE_DOWN] = loadSurface("resources/04/down.bmp", gScreenSurface);
 	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_DOWN] == NULL)
 	{
 		printf("Failed to load down image!\n");
@@ -75,7 +91,7 @@ bool loadMedia(SDL_Surface** gKeyPressSurfaces)
 	}
 
 	//Load left surface
-	gKeyPressSurfaces[KEY_PRESS_SURFACE_LEFT] = loadSurface("resources/04/left.bmp");
+	gKeyPressSurfaces[KEY_PRESS_SURFACE_LEFT] = loadSurface("resources/04/left.bmp", gScreenSurface);
 	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_LEFT] == NULL)
 	{
 		printf("Failed to load left image!\n");
@@ -83,7 +99,7 @@ bool loadMedia(SDL_Surface** gKeyPressSurfaces)
 	}
 
 	//Load right surface
-	gKeyPressSurfaces[KEY_PRESS_SURFACE_RIGHT] = loadSurface("resources/04/right.bmp");
+	gKeyPressSurfaces[KEY_PRESS_SURFACE_RIGHT] = loadSurface("resources/04/right.bmp", gScreenSurface);
 	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_RIGHT] == NULL)
 	{
 		printf("Failed to load right image!\n");
@@ -132,7 +148,7 @@ int main(int argc, char* args[])
 	else
 	{
 		//Load media
-		if (!loadMedia(gKeyPressSurfaces))
+		if (!loadMedia(gKeyPressSurfaces,gScreenSurface))
 		{
 			printf("Failed to load media!\n");
 		}
@@ -186,8 +202,14 @@ int main(int argc, char* args[])
 					}
 				}
 
-				//Apply the image
-				SDL_BlitSurface(gCurrentSurface, NULL, gScreenSurface, NULL);
+
+				//Apply the image stretched
+				SDL_Rect stretchRect;
+				stretchRect.x = 0;
+				stretchRect.y = 0;
+				stretchRect.w = SCREEN_WIDTH;
+				stretchRect.h = SCREEN_HEIGHT;
+				SDL_BlitScaled(gCurrentSurface, NULL, gScreenSurface, &stretchRect);
 
 				//Update the surface
 				SDL_UpdateWindowSurface(gWindow);
