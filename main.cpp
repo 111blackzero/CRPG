@@ -1,10 +1,6 @@
 //Using SDL and standard IO
 #include "main.h"
 
-//Screen dimension constants
-const int SCREEN_WIDTH = 640;
-const int SCREEN_HEIGHT = 480;
-
 bool init(SDL_Window*& gWindow, SDL_Surface*& gScreenSurface)
 {
 	//Initialization flag
