@@ -11,11 +11,8 @@ int main(int argc, char* args[])
 	//The surface contained by the window
 	SDL_Surface* gScreenSurface = NULL;
 
-	//The images that correspond to a keypress
-	SDL_Surface* gKeyPressSurfaces[KEY_PRESS_SURFACE_TOTAL];
+	SDL_Surface* gPNGSurface = NULL;
 
-	//Current displayed image
-	SDL_Surface* gCurrentSurface = NULL;
 
 	//Start up SDL and create window
 	if (!init(gWindow, gScreenSurface))
@@ -25,7 +22,7 @@ int main(int argc, char* args[])
 	else
 	{
 		//Load media
-		if (!loadMedia(gKeyPressSurfaces,gScreenSurface))
+		if (!loadMediaPNG(gPNGSurface,gScreenSurface))
 		{
 			printf("Failed to load media!\n");
 		}
@@ -37,8 +34,6 @@ int main(int argc, char* args[])
 			//Event handler
 			SDL_Event e;
 
-			//Set default current surface
-			gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_DEFAULT];
 
 			//While application is running
 			while (!quit)
@@ -50,52 +45,20 @@ int main(int argc, char* args[])
 					{
 						quit = true;
 					}
-					//User presses a key
-					else if (e.type == SDL_KEYDOWN)
-					{
-						//Select surfaces based on key press
-						switch (e.key.keysym.sym)
-						{
-						case SDLK_UP:
-							gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_UP];
-							break;
-
-						case SDLK_DOWN:
-							gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_DOWN];
-							break;
-
-						case SDLK_LEFT:
-							gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_LEFT];
-							break;
-
-						case SDLK_RIGHT:
-							gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_RIGHT];
-							break;
-
-						default:
-							gCurrentSurface = gKeyPressSurfaces[KEY_PRESS_SURFACE_DEFAULT];
-							break;
-						}
-					}
+					
 				}
 
-
-				//Apply the image stretched
-				SDL_Rect stretchRect;
-				stretchRect.x = 0;
-				stretchRect.y = 0;
-				stretchRect.w = SCREEN_WIDTH;
-				stretchRect.h = SCREEN_HEIGHT;
-				SDL_BlitScaled(gCurrentSurface, NULL, gScreenSurface, &stretchRect);
+				//Apply the PNG image
+				SDL_BlitSurface(gPNGSurface, NULL, gScreenSurface, NULL);
 
 				//Update the surface
 				SDL_UpdateWindowSurface(gWindow);
 			}
 		}
 	}
-
 	//Free resources and close SDL
-	close(gKeyPressSurfaces,gWindow);
+	closePNG(gPNGSurface,gWindow);
+
 
 	return 0;
 }
