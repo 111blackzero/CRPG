@@ -6,7 +6,7 @@ project(main)
 find_package(sdl2 CONFIG REQUIRED)
 find_package(sdl2-image CONFIG REQUIRED)
 
-add_executable(main main.cpp)
+add_executable(main main.cpp "util.cpp" "util.h" "global.h")
 target_link_libraries(main PRIVATE SDL2::SDL2 SDL2::SDL2main SDL2::SDL2_image)
 
 add_custom_command(TARGET main POST_BUILD
