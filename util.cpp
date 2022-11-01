@@ -47,7 +47,9 @@ SDL_Surface* loadSurface(std::string path, SDL_Surface* const& gScreenSurface)
 
 	//Load image at specified path
 	SDL_Surface* loadedSurface = NULL;
-	loadedSurface = IMG_Load(path.c_str());
+	SDL_RWops* io = SDL_RWFromFile(path.c_str(), "rb");
+	loadedSurface = IMG_LoadPNG_RW(io);
+	
 	if (loadedSurface == NULL)
 	{
 		printf("Unable to load image %s! SDL_image Error: %s\n", path.c_str(), IMG_GetError());
@@ -55,66 +57,20 @@ SDL_Surface* loadSurface(std::string path, SDL_Surface* const& gScreenSurface)
 	else
 	{
 		//Convert surface to screen format
-		//optimizedSurface = SDL_ConvertSurface(loadedSurface, gScreenSurface->format, 0);
+		optimizedSurface = SDL_ConvertSurface(loadedSurface, gScreenSurface->format, 0);
 		if (optimizedSurface == NULL)
 		{
 			printf("Unable to optimize image %s! SDL Error: %s\n", path.c_str(), SDL_GetError());
 		}
 
-		//SDL_FreeSurface(loadedSurface);
+
+		//freeing this cause error
+		SDL_FreeSurface(loadedSurface);
 	}
 
-	return loadedSurface;
+	return optimizedSurface;
 }
 
-
-bool loadMedia(SDL_Surface** gKeyPressSurfaces, SDL_Surface* const& gScreenSurface)
-{
-	//Loading success flag
-	bool success = true;
-
-	//Load default surface
-	gKeyPressSurfaces[KEY_PRESS_SURFACE_DEFAULT] = loadSurface("resources/04/press.bmp", gScreenSurface);
-	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_DEFAULT] == NULL)
-	{
-		printf("Failed to load default image!\n");
-		success = false;
-	}
-
-	//Load up surface
-	gKeyPressSurfaces[KEY_PRESS_SURFACE_UP] = loadSurface("resources/04/up.bmp", gScreenSurface);
-	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_UP] == NULL)
-	{
-		printf("Failed to load up image!\n");
-		success = false;
-	}
-
-	//Load down surface
-	gKeyPressSurfaces[KEY_PRESS_SURFACE_DOWN] = loadSurface("resources/04/down.bmp", gScreenSurface);
-	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_DOWN] == NULL)
-	{
-		printf("Failed to load down image!\n");
-		success = false;
-	}
-
-	//Load left surface
-	gKeyPressSurfaces[KEY_PRESS_SURFACE_LEFT] = loadSurface("resources/04/left.bmp", gScreenSurface);
-	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_LEFT] == NULL)
-	{
-		printf("Failed to load left image!\n");
-		success = false;
-	}
-
-	//Load right surface
-	gKeyPressSurfaces[KEY_PRESS_SURFACE_RIGHT] = loadSurface("resources/04/right.bmp", gScreenSurface);
-	if (gKeyPressSurfaces[KEY_PRESS_SURFACE_RIGHT] == NULL)
-	{
-		printf("Failed to load right image!\n");
-		success = false;
-	}
-
-	return success;
-}
 
 bool loadMediaPNG(SDL_Surface*& gPNGSurface, SDL_Surface* const& gScreenSurface)
 {
@@ -130,23 +86,6 @@ bool loadMediaPNG(SDL_Surface*& gPNGSurface, SDL_Surface* const& gScreenSurface)
 	}
 
 	return success;
-}
-
-void close(SDL_Surface** gKeyPressSurfaces, SDL_Window*& gWindow)
-{
-	//Deallocate surfaces
-	for (int i = 0; i < KEY_PRESS_SURFACE_TOTAL; ++i)
-	{
-		SDL_FreeSurface(gKeyPressSurfaces[i]);
-		gKeyPressSurfaces[i] = NULL;
-	}
-
-	//Destroy window
-	SDL_DestroyWindow(gWindow);
-	gWindow = NULL;
-
-	//Quit SDL subsystems
-	SDL_Quit();
 }
 
 void closePNG(SDL_Surface*& gPNGSurface, SDL_Window*& gWindow)
