@@ -11,18 +11,22 @@ int main(int argc, char* args[])
 	//The surface contained by the window
 	SDL_Surface* gScreenSurface = NULL;
 
-	SDL_Surface* gPNGSurface = NULL;
+	//The window renderer
+	SDL_Renderer* gRenderer = NULL;
+
+	//Current displayed texture
+	SDL_Texture* gTexture = NULL;
 
 
 	//Start up SDL and create window
-	if (!init(gWindow, gScreenSurface))
+	if (!init(gWindow, gRenderer))
 	{
 		printf("Failed to initialize!\n");
 	}
 	else
 	{
 		//Load media
-		if (!loadMediaPNG(gPNGSurface,gScreenSurface))
+		if (!loadMediaTexture(gTexture,gRenderer))
 		{
 			printf("Failed to load media!\n");
 		}
@@ -48,16 +52,19 @@ int main(int argc, char* args[])
 					
 				}
 
-				//Apply the PNG image
-				SDL_BlitSurface(gPNGSurface, NULL, gScreenSurface, NULL);
+				//Clear screen
+				SDL_RenderClear(gRenderer);
 
-				//Update the surface
-				SDL_UpdateWindowSurface(gWindow);
+				//Render texture to screen
+				SDL_RenderCopy(gRenderer, gTexture, NULL, NULL);
+
+				//Update screen
+				SDL_RenderPresent(gRenderer);
 			}
 		}
 	}
 	//Free resources and close SDL
-	closePNG(gPNGSurface,gWindow);
+	closeTexture(gTexture,gRenderer,gWindow);
 
 
 	return 0;

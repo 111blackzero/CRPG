@@ -6,10 +6,14 @@
 
 bool init(SDL_Window*& gWindow, SDL_Surface*& gScreenSurface);
 
-bool loadMedia(SDL_Surface** gKeyPressSurfaces, SDL_Surface* const& gScreenSurface);
+bool init(SDL_Window*& gWindow, SDL_Renderer*& gRenderer);
 
 bool loadMediaPNG(SDL_Surface*& gPNGSurface, SDL_Surface* const& gScreenSurface);
 
-void close(SDL_Surface** gKeyPressSurfaces, SDL_Window*& gWindow);
-
 void closePNG(SDL_Surface*& gPNGSurface, SDL_Window*& gWindow);
+
+bool loadMediaTexture(SDL_Texture*& gTexture, SDL_Renderer* const& gRenderer);
+//Loads individual image as texture
+SDL_Texture* loadTexture(std::string path, SDL_Renderer* const& gRenderer);
+
+void closeTexture(SDL_Texture*& gTexture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow);
