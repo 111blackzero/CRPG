@@ -18,6 +18,7 @@ enum KeyPressSurfaces
 enum Textures
 {
 	FOO,
+	DOTS,
 	BACKGROUND,
 	Textures_MAX=BACKGROUND
 };

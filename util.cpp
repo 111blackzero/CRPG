@@ -94,17 +94,23 @@ bool init(SDL_Window*& gWindow, SDL_Renderer*& gRenderer)
 	return success;
 }
 
-std::string getTexturePath(int texture)
+std::string getTexturePath(Textures texture)
 {
 	switch (texture)
 	{
-		case 0:
+		case FOO:
 			return "resources/10/foo.png";
 			break;
 
-		case 1:
+
+		case DOTS:
+			return "resources/11/dots.png";
+			break;
+
+		case BACKGROUND:
 			return "resources/10/background.png";
 			break;
+
 
 		default:
 			std::cout << "FAIL";
