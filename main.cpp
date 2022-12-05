@@ -53,6 +53,7 @@ int main(int argc, char* args[])
 	Uint8 r = 255;
 	Uint8 g = 255;
 	Uint8 b = 255;
+	Uint8 a = 255;
 
 	//Start up SDL and create window
 	if (!init(gWindow, gRenderer))
@@ -74,6 +75,8 @@ int main(int argc, char* args[])
 			//Event handler
 			SDL_Event e;
 
+			//Set standard alpha blending
+			textures[FADEOUT].setBlendMode(SDL_BLENDMODE_BLEND);
 
 			//While application is running
 			while (!quit)
@@ -88,37 +91,33 @@ int main(int argc, char* args[])
 					//On keypress change rgb values
 					else if (e.type == SDL_KEYDOWN)
 					{
-						switch (e.key.keysym.sym)
+						//Increase alpha on w
+						if (e.key.keysym.sym == SDLK_w)
 						{
-							//Increase red
-						case SDLK_q:
-							r += 32;
-							break;
-
-							//Increase green
-						case SDLK_w:
-							g += 32;
-							break;
-
-							//Increase blue
-						case SDLK_e:
-							b += 32;
-							break;
-
-							//Decrease red
-						case SDLK_a:
-							r -= 32;
-							break;
-
-							//Decrease green
-						case SDLK_s:
-							g -= 32;
-							break;
-
-							//Decrease blue
-						case SDLK_d:
-							b -= 32;
-							break;
+							//Cap if over 255
+							if (a + 32 > 255)
+							{
+								a = 255;
+							}
+							//Increment otherwise
+							else
+							{
+								a += 32;
+							}
+						}
+						//Decrease alpha on s
+						else if (e.key.keysym.sym == SDLK_s)
+						{
+							//Cap if below 0
+							if (a - 32 < 0)
+							{
+								a = 0;
+							}
+							//Decrement otherwise
+							else
+							{
+								a -= 32;
+							}
 						}
 					}
 					
@@ -128,20 +127,13 @@ int main(int argc, char* args[])
 				SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0xFF);
 				SDL_RenderClear(gRenderer);
 
+				//Render background
+				textures[FADEIN].render(0, 0);
 
-				textures[DOTS].setColor(r, g, b);
-				//Render top left sprite
-				textures[DOTS].render(0, 0, &gSpriteClips[0]);
+				//Render front blended
 
-				//Render top right sprite
-				textures[DOTS].render(SCREEN_WIDTH - gSpriteClips[1].w, 0, &gSpriteClips[1]);
-
-				//Render bottom left sprite
-				textures[DOTS].render(0, SCREEN_HEIGHT - gSpriteClips[2].h, &gSpriteClips[2]);
-
-				//Render bottom right sprite
-				textures[DOTS].render(SCREEN_WIDTH - gSpriteClips[3].w, SCREEN_HEIGHT - gSpriteClips[3].h, &gSpriteClips[3]);
-
+				textures[FADEOUT].setAlpha(a);
+				textures[FADEOUT].render(0, 0);
 
 				//Update screen
 				SDL_RenderPresent(gRenderer);

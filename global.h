@@ -19,6 +19,8 @@ enum Textures
 {
 	FOO,
 	DOTS,
+	FADEIN,
+	FADEOUT,
 	BACKGROUND,
 	Textures_MAX=BACKGROUND
 };

@@ -100,16 +100,18 @@ std::string getTexturePath(Textures texture)
 	{
 		case FOO:
 			return "resources/10/foo.png";
-			break;
-
 
 		case DOTS:
 			return "resources/11/dots.png";
-			break;
+
+		case FADEIN:
+			return "resources/13/fadein.png";
+
+		case FADEOUT:
+			return "resources/13/fadeout.png";
 
 		case BACKGROUND:
 			return "resources/10/background.png";
-			break;
 
 
 		default:

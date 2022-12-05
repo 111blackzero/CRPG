@@ -84,6 +84,18 @@ void LTexture::render(int x, int y, SDL_Rect* clip)
     SDL_RenderCopy(gRenderer, mTexture, clip, &renderQuad);
 }
 
+void LTexture::setBlendMode(SDL_BlendMode blending)
+{
+    //Set blending function
+    SDL_SetTextureBlendMode(mTexture, blending);
+}
+
+void LTexture::setAlpha(Uint8 alpha)
+{
+    //Modulate texture alpha
+    SDL_SetTextureAlphaMod(mTexture, alpha);
+}
+
 void LTexture::setColor(Uint8 red, Uint8 green, Uint8 blue)
 {
     //Modulate texture
