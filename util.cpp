@@ -69,7 +69,7 @@ bool init(SDL_Window*& gWindow, SDL_Renderer*& gRenderer)
 		else
 		{
 			//Create renderer for window
-			gRenderer = SDL_CreateRenderer(gWindow, -1, SDL_RENDERER_ACCELERATED);
+			gRenderer = SDL_CreateRenderer(gWindow, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
 			if (gRenderer == NULL)
 			{
 				printf("Renderer could not be created! SDL Error: %s\n", SDL_GetError());
@@ -109,6 +109,9 @@ std::string getTexturePath(Textures texture)
 
 		case FADEOUT:
 			return "resources/13/fadeout.png";
+
+		case ANIMATION14:
+			return "resources/14/foo.png";
 
 		case BACKGROUND:
 			return "resources/10/background.png";

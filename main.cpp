@@ -22,31 +22,29 @@ int main(int argc, char* args[])
 	// LTexture gBackgroundTexture;
 	std::vector<LTexture> textures;
 
-	//Scene sprites
-	SDL_Rect gSpriteClips[4];
-	//Set top left sprite
+	//Walking animation
+	const int WALKING_ANIMATION_FRAMES = 4;
+	SDL_Rect gSpriteClips[WALKING_ANIMATION_FRAMES];
+	//Set sprite clips
 	gSpriteClips[0].x = 0;
 	gSpriteClips[0].y = 0;
-	gSpriteClips[0].w = 100;
-	gSpriteClips[0].h = 100;
+	gSpriteClips[0].w = 64;
+	gSpriteClips[0].h = 205;
 
-	//Set top right sprite
-	gSpriteClips[1].x = 100;
+	gSpriteClips[1].x = 64;
 	gSpriteClips[1].y = 0;
-	gSpriteClips[1].w = 100;
-	gSpriteClips[1].h = 100;
+	gSpriteClips[1].w = 64;
+	gSpriteClips[1].h = 205;
 
-	//Set bottom left sprite
-	gSpriteClips[2].x = 0;
-	gSpriteClips[2].y = 100;
-	gSpriteClips[2].w = 100;
-	gSpriteClips[2].h = 100;
+	gSpriteClips[2].x = 128;
+	gSpriteClips[2].y = 0;
+	gSpriteClips[2].w = 64;
+	gSpriteClips[2].h = 205;
 
-	//Set bottom right sprite
-	gSpriteClips[3].x = 100;
-	gSpriteClips[3].y = 100;
-	gSpriteClips[3].w = 100;
-	gSpriteClips[3].h = 100;
+	gSpriteClips[3].x = 192;
+	gSpriteClips[3].y = 0;
+	gSpriteClips[3].w = 64;
+	gSpriteClips[3].h = 205;
 	//LTexture gSpriteSheetTexture;
 
 	//Modulation components
@@ -77,6 +75,9 @@ int main(int argc, char* args[])
 
 			//Set standard alpha blending
 			textures[FADEOUT].setBlendMode(SDL_BLENDMODE_BLEND);
+
+			//Current animation frame
+			int frame = 0;
 
 			//While application is running
 			while (!quit)
@@ -128,15 +129,26 @@ int main(int argc, char* args[])
 				SDL_RenderClear(gRenderer);
 
 				//Render background
-				textures[FADEIN].render(0, 0);
+				textures[BACKGROUND].render(0, 0);
 
 				//Render front blended
 
-				textures[FADEOUT].setAlpha(a);
-				textures[FADEOUT].render(0, 0);
+				textures[ANIMATION14].setAlpha(a);//Render current frame
+				SDL_Rect* currentClip = &gSpriteClips[frame/4];
+				textures[ANIMATION14].render((SCREEN_WIDTH - currentClip->w) / 2, (SCREEN_HEIGHT - currentClip->h) / 2, currentClip);
+
 
 				//Update screen
 				SDL_RenderPresent(gRenderer);
+
+				//Go to next frame
+				++frame;
+
+				//Cycle animation
+				if (frame / 4 >= WALKING_ANIMATION_FRAMES)
+				{
+					frame = 0;
+				}
 			}
 		}
 	}

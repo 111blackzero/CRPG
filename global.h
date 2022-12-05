@@ -21,6 +21,7 @@ enum Textures
 	DOTS,
 	FADEIN,
 	FADEOUT,
+	ANIMATION14,
 	BACKGROUND,
 	Textures_MAX=BACKGROUND
 };
