@@ -49,6 +49,11 @@ int main(int argc, char* args[])
 	gSpriteClips[3].h = 100;
 	//LTexture gSpriteSheetTexture;
 
+	//Modulation components
+	Uint8 r = 255;
+	Uint8 g = 255;
+	Uint8 b = 255;
+
 	//Start up SDL and create window
 	if (!init(gWindow, gRenderer))
 	{
@@ -80,6 +85,42 @@ int main(int argc, char* args[])
 					{
 						quit = true;
 					}
+					//On keypress change rgb values
+					else if (e.type == SDL_KEYDOWN)
+					{
+						switch (e.key.keysym.sym)
+						{
+							//Increase red
+						case SDLK_q:
+							r += 32;
+							break;
+
+							//Increase green
+						case SDLK_w:
+							g += 32;
+							break;
+
+							//Increase blue
+						case SDLK_e:
+							b += 32;
+							break;
+
+							//Decrease red
+						case SDLK_a:
+							r -= 32;
+							break;
+
+							//Decrease green
+						case SDLK_s:
+							g -= 32;
+							break;
+
+							//Decrease blue
+						case SDLK_d:
+							b -= 32;
+							break;
+						}
+					}
 					
 				}
 
@@ -88,6 +129,7 @@ int main(int argc, char* args[])
 				SDL_RenderClear(gRenderer);
 
 
+				textures[DOTS].setColor(r, g, b);
 				//Render top left sprite
 				textures[DOTS].render(0, 0, &gSpriteClips[0]);
 
