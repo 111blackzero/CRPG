@@ -14,3 +14,13 @@ enum KeyPressSurfaces
 	KEY_PRESS_SURFACE_RIGHT,
 	KEY_PRESS_SURFACE_TOTAL
 };
+
+enum Textures
+{
+	FOO,
+	BACKGROUND,
+	Textures_MAX=BACKGROUND
+};
+
+
+extern SDL_Renderer* gRenderer;

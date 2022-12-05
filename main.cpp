@@ -2,6 +2,8 @@
 #include "main.h"
 
 
+//The window renderer
+SDL_Renderer* gRenderer = NULL;
 
 int main(int argc, char* args[])
 {
@@ -11,12 +13,18 @@ int main(int argc, char* args[])
 	//The surface contained by the window
 	SDL_Surface* gScreenSurface = NULL;
 
-	//The window renderer
-	SDL_Renderer* gRenderer = NULL;
 
 	//Current displayed texture
 	SDL_Texture* gTexture = NULL;
 
+	//Scene textures
+	// LTexture gFooTexture;
+	// LTexture gBackgroundTexture;
+	std::vector<LTexture> textures;
+
+	//Scene sprites
+	SDL_Rect gSpriteClips[4];
+	LTexture gSpriteSheetTexture;
 
 	//Start up SDL and create window
 	if (!init(gWindow, gRenderer))
@@ -26,7 +34,7 @@ int main(int argc, char* args[])
 	else
 	{
 		//Load media
-		if (!loadMediaTexture(gTexture,gRenderer))
+		if (!LoadTextures(&textures))
 		{
 			printf("Failed to load media!\n");
 		}
@@ -56,42 +64,9 @@ int main(int argc, char* args[])
 				SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0xFF);
 				SDL_RenderClear(gRenderer);
 
-				//Top left corner viewport
-				SDL_Rect topLeftViewport;
-				topLeftViewport.x = 0;
-				topLeftViewport.y = 0;
-				topLeftViewport.w = SCREEN_WIDTH / 2;
-				topLeftViewport.h = SCREEN_HEIGHT / 2;
-				SDL_RenderSetViewport(gRenderer, &topLeftViewport);
-
-				//Render texture to screen
-				SDL_RenderCopy(gRenderer, gTexture, NULL, NULL);
-
-
-				//Top right viewport
-				SDL_Rect topRightViewport;
-				topRightViewport.x = SCREEN_WIDTH / 2;
-				topRightViewport.y = 0;
-				topRightViewport.w = SCREEN_WIDTH / 2;
-				topRightViewport.h = SCREEN_HEIGHT / 2;
-				SDL_RenderSetViewport(gRenderer, &topRightViewport);
-				//Render texture to screen
-				SDL_RenderCopy(gRenderer, gTexture, NULL, NULL);
-
-
-				//Render texture to screen
-				//SDL_RenderCopy(gRenderer, gTexture, NULL, NULL);
-
-				//Bottom viewport
-				SDL_Rect bottomViewport;
-				bottomViewport.x = 0;
-				bottomViewport.y = SCREEN_HEIGHT / 2;
-				bottomViewport.w = SCREEN_WIDTH;
-				bottomViewport.h = SCREEN_HEIGHT / 2;
-				SDL_RenderSetViewport(gRenderer, &bottomViewport);
-
-				//Render texture to screen
-				SDL_RenderCopy(gRenderer, gTexture, NULL, NULL);
+				//Render background texture to screen
+				textures[BACKGROUND].render(0, 0);
+				textures[FOO].render(240, 190);
 
 
 				//Update screen
@@ -100,7 +75,7 @@ int main(int argc, char* args[])
 		}
 	}
 	//Free resources and close SDL
-	closeTexture(gTexture,gRenderer,gWindow);
+	closeTextures(&textures,gRenderer,gWindow);
 
 
 	return 0;

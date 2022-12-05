@@ -94,6 +94,58 @@ bool init(SDL_Window*& gWindow, SDL_Renderer*& gRenderer)
 	return success;
 }
 
+std::string getTexturePath(int texture)
+{
+	switch (texture)
+	{
+		case 0:
+			return "resources/10/foo.png";
+			break;
+
+		case 1:
+			return "resources/10/background.png";
+			break;
+
+		default:
+			std::cout << "FAIL";
+			return NULL;
+	}
+}
+
+bool LoadTextures(std::vector<LTexture>* textures)
+{
+
+	//Loading success flag
+	bool success = true;
+
+	for(int i = 0; i < Textures_MAX + 1 ; i++)
+	{
+		textures->push_back(LTexture());
+	}
+
+	for (int texture = 0; texture < textures->size(); texture++)
+	{
+		//Load Foo' texture
+		if (!((*textures)[texture].loadFromFile(getTexturePath(static_cast<Textures>(texture)))))
+		{
+			printf("Failed to load texture image %d!\n", texture);
+			success = false;
+		}
+	}
+
+	return success;
+}
+
+void freeTextures(std::vector<LTexture>* textures)
+{
+	for (int i = 0; i < Textures_MAX + 1; i++)
+	{
+		(*textures)[i].free();
+	}
+
+}
+
+
 SDL_Surface* loadSurface(std::string path, SDL_Surface* const& gScreenSurface)
 {
 	//The final optimized image
@@ -185,30 +237,19 @@ SDL_Texture* loadTexture(std::string path, SDL_Renderer* const& gRenderer)
 	return newTexture;
 }
 
-void closePNG(SDL_Surface*& gPNGSurface, SDL_Window*& gWindow)
+void close( SDL_Window*& gWindow)
 {
-	//Free loaded image
-	SDL_FreeSurface(gPNGSurface);
-	gPNGSurface = NULL;
-
 	//Destroy window
 	SDL_DestroyWindow(gWindow);
 	gWindow = NULL;
 
-
-
 	//Quit SDL subsystems
 	IMG_Quit();
 	SDL_Quit();
-
 }
 
-void closeTexture(SDL_Texture*& gTexture,SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
+void close(SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
 {
-	//Free loaded image
-	SDL_DestroyTexture(gTexture);
-	gTexture = NULL;
-
 	//Destroy window	
 	SDL_DestroyRenderer(gRenderer);
 	SDL_DestroyWindow(gWindow);
@@ -218,4 +259,29 @@ void closeTexture(SDL_Texture*& gTexture,SDL_Renderer*& gRenderer, SDL_Window*& 
 	//Quit SDL subsystems
 	IMG_Quit();
 	SDL_Quit();
+}
+
+void closePNG(SDL_Surface*& gPNGSurface, SDL_Window*& gWindow)
+{
+	//Free loaded image
+	SDL_FreeSurface(gPNGSurface);
+	gPNGSurface = NULL;
+
+	close(gWindow);
+
+}
+
+void closeTexture(SDL_Texture*& gTexture,SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
+{
+	//Free loaded image
+	SDL_DestroyTexture(gTexture);
+	gTexture = NULL;
+
+	close(gRenderer, gWindow);
+}
+
+void closeTextures(std::vector<LTexture>* textures, SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
+{
+	freeTextures(textures);
+	close(gRenderer, gWindow);
 }

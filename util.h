@@ -3,6 +3,8 @@
 #include <SDL2/SDL_image.h>
 #include "global.h"
 #include <iostream>
+#include <vector>
+#include "texture.h"
 
 bool init(SDL_Window*& gWindow, SDL_Surface*& gScreenSurface);
 
@@ -17,3 +19,7 @@ bool loadMediaTexture(SDL_Texture*& gTexture, SDL_Renderer* const& gRenderer);
 SDL_Texture* loadTexture(std::string path, SDL_Renderer* const& gRenderer);
 
 void closeTexture(SDL_Texture*& gTexture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow);
+
+void closeTextures(std::vector<LTexture>* textures, SDL_Renderer*& gRenderer, SDL_Window*& gWindow);
+
+bool LoadTextures(std::vector<LTexture>* textures);
