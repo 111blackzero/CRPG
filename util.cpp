@@ -87,6 +87,13 @@ bool init(SDL_Window*& gWindow, SDL_Renderer*& gRenderer)
 					printf("SDL_image could not initialize! SDL_image Error: %s\n", IMG_GetError());
 					success = false;
 				}
+
+				//Initialize SDL_ttf
+				if (TTF_Init() == -1)
+				{
+					printf("SDL_ttf could not initialize! SDL_ttf Error: %s\n", TTF_GetError());
+					success = false;
+				}
 			}
 		}
 	}
@@ -122,6 +129,7 @@ std::string getTexturePath(Textures texture)
 
 		default:
 			std::cout << "FAIL";
+			return "FAILURE!!";
 	}
 }
 
@@ -297,4 +305,51 @@ void closeTextures(std::vector<LTexture>* textures, SDL_Renderer*& gRenderer, SD
 {
 	freeTextures(textures);
 	close(gRenderer, gWindow);
+}
+
+bool loadMediaTTF(LTexture* texture)
+{
+	//Loading success flag
+	bool success = true;
+
+	//Open the font
+	gFont = TTF_OpenFont("resources/16/lazy.ttf", 28);
+	if (gFont == NULL)
+	{
+		printf("Failed to load lazy font! SDL_ttf Error: %s\n", TTF_GetError());
+		success = false;
+	}
+	else
+	{
+		//Render text
+		SDL_Color textColor = { 0, 0, 0 };
+		if (!texture->loadFromRenderedText("ORE GA GANDAMU", textColor))
+		{
+			printf("Failed to render text texture!\n");
+			success = false;
+		}
+	}
+
+	return success;
+}
+
+void closeTTF(LTexture* texture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
+{
+	//Free loaded images
+	texture->free();
+
+	//Free global font
+	TTF_CloseFont(gFont);
+	gFont = NULL;
+
+	//Destroy window    
+	SDL_DestroyRenderer(gRenderer);
+	SDL_DestroyWindow(gWindow);
+	gWindow = NULL;
+	gRenderer = NULL;
+
+	//Quit SDL subsystems
+	TTF_Quit();
+	IMG_Quit();
+	SDL_Quit();
 }

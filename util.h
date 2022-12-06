@@ -1,6 +1,7 @@
 #pragma once
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
+#include <SDL_ttf.h>
 #include "global.h"
 #include <iostream>
 #include <vector>
@@ -23,3 +24,7 @@ void closeTexture(SDL_Texture*& gTexture, SDL_Renderer*& gRenderer, SDL_Window*&
 void closeTextures(std::vector<LTexture>* textures, SDL_Renderer*& gRenderer, SDL_Window*& gWindow);
 
 bool LoadTextures(std::vector<LTexture>* textures);
+
+
+bool loadMediaTTF(LTexture* texture);
+void closeTTF(LTexture* texture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow);

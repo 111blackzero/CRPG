@@ -29,3 +29,6 @@ enum Textures
 
 
 extern SDL_Renderer* gRenderer;
+
+//Globally used font
+extern TTF_Font* gFont;

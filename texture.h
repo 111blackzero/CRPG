@@ -1,6 +1,8 @@
 #pragma once
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
+#include <SDL_ttf.h>
+#include <cmath>
 #include <iostream>
 #include "global.h"
 
@@ -16,6 +18,9 @@ class LTexture
 
 		//loads from specific path
 		bool loadFromFile(std::string path);
+
+		//Creates image from font string
+		bool loadFromRenderedText(std::string textureText, SDL_Color textColor);
 
 		//deallocates structure
 		void free();

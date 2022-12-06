@@ -5,6 +5,8 @@
 //The window renderer
 SDL_Renderer* gRenderer = NULL;
 
+TTF_Font* gFont = NULL;
+
 int main(int argc, char* args[])
 {
 	//The window we'll be rendering to
@@ -22,6 +24,8 @@ int main(int argc, char* args[])
 	// LTexture gBackgroundTexture;
 	std::vector<LTexture> textures;
 
+	//Rendered texture
+	LTexture gTextTexture;
 
 	//Modulation components
 	Uint8 r = 255;
@@ -37,7 +41,7 @@ int main(int argc, char* args[])
 	else
 	{
 		//Load media
-		if (!LoadTextures(&textures))
+		if (!loadMediaTTF(&gTextTexture))
 		{
 			printf("Failed to load media!\n");
 		}
@@ -57,7 +61,7 @@ int main(int argc, char* args[])
 
 			//While application is running
 			while (!quit)
-			{  
+			{
 				//Handle events on queue
 				while (SDL_PollEvent(&e) != 0)
 				{
@@ -66,41 +70,14 @@ int main(int argc, char* args[])
 					{
 						quit = true;
 					}
-					else if (e.type == SDL_KEYDOWN)
-					{
-						switch (e.key.keysym.sym)
-						{
-						case SDLK_a:
-							degrees -= 60;
-							break;
-
-						case SDLK_d:
-							degrees += 60;
-							break;
-
-						case SDLK_q:
-							flipType = SDL_FLIP_HORIZONTAL;
-							break;
-
-						case SDLK_w:
-							flipType = SDL_FLIP_NONE;
-							break;
-
-						case SDLK_e:
-							flipType = SDL_FLIP_VERTICAL;
-							break;
-						}
-					}
 				}
-					
-			
 
 				//Clear screen
 				SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0xFF);
 				SDL_RenderClear(gRenderer);
 
-				//Render arrow
-				textures[ARROW].render((SCREEN_WIDTH - textures[ARROW].getWidth()) / 2, (SCREEN_HEIGHT - textures[ARROW].getHeight()) / 2, NULL, degrees, NULL, flipType);
+				//Render current frame
+				gTextTexture.render((SCREEN_WIDTH - gTextTexture.getWidth()) / 2, (SCREEN_HEIGHT - gTextTexture.getHeight()) / 2);
 
 				//Update screen
 				SDL_RenderPresent(gRenderer);
@@ -108,7 +85,7 @@ int main(int argc, char* args[])
 		}
 	}
 	//Free resources and close SDL
-	closeTextures(&textures,gRenderer,gWindow);
+	closeTTF(&gTextTexture,gRenderer,gWindow);
 
 
 	return 0;
