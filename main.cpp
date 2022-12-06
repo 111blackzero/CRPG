@@ -60,6 +60,7 @@ int main(int argc, char* args[])
 			for (int i = 0; i < TOTAL_BUTTONS; i++)
 			{
 				gButtons[i].setSpriteSheet(&(textures[BUTTON17]));
+				gButtons[i].setSpriteClips(gSpriteClips);
 			}
 
 			//Set sprites
@@ -70,7 +71,6 @@ int main(int argc, char* args[])
 				gSpriteClips[i].w = BUTTON_WIDTH;
 				gSpriteClips[i].h = BUTTON_HEIGHT;
 
-				gButtons[i].setSpriteClips(gSpriteClips);
 			}
 
 			//Set buttons in corners
