@@ -11,9 +11,9 @@ target_link_libraries(main PRIVATE SDL2::SDL2 SDL2::SDL2main $<IF:$<TARGET_EXIST
 add_custom_command(TARGET main POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${PROJECT_SOURCE_DIR}/libs/${CMAKE_BUILD_TYPE}"
-        $<TARGET_FILE_DIR:main>)
+        ${PROJECT_BINARY_DIR})
 
 add_custom_command(TARGET main POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${PROJECT_SOURCE_DIR}/resources"
-        $<TARGET_FILE_DIR:main>"/resources")
+        ${PROJECT_BINARY_DIR}"/resources")
