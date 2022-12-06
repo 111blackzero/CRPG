@@ -12,4 +12,4 @@ _deps
 /out/build/x64-Debug
 /.vs
 /out/build/x64-Release
-/out
+/out/build/x64-Debug-2
