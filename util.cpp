@@ -113,13 +113,15 @@ std::string getTexturePath(Textures texture)
 		case ANIMATION14:
 			return "resources/14/foo.png";
 
+		case ARROW:
+			return "resources/15/arrow.png";
+
 		case BACKGROUND:
 			return "resources/10/background.png";
 
 
 		default:
 			std::cout << "FAIL";
-			return NULL;
 	}
 }
 

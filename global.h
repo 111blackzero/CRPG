@@ -22,6 +22,7 @@ enum Textures
 	FADEIN,
 	FADEOUT,
 	ANIMATION14,
+	ARROW,
 	BACKGROUND,
 	Textures_MAX=BACKGROUND
 };

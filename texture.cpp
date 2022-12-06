@@ -68,7 +68,7 @@ void LTexture::free()
 }
 
 
-void LTexture::render(int x, int y, SDL_Rect* clip)
+void LTexture::render(int x, int y, SDL_Rect* clip, double angle, SDL_Point* center, SDL_RendererFlip flip)
 {
     //Set rendering space and render to screen
     SDL_Rect renderQuad = { x, y, mWidth, mHeight };
@@ -81,7 +81,7 @@ void LTexture::render(int x, int y, SDL_Rect* clip)
     }
 
     //Render to screen
-    SDL_RenderCopy(gRenderer, mTexture, clip, &renderQuad);
+    SDL_RenderCopyEx(gRenderer, mTexture, clip, &renderQuad, angle, center, flip);
 }
 
 void LTexture::setBlendMode(SDL_BlendMode blending)
