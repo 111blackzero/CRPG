@@ -52,9 +52,15 @@ int main(int argc, char* args[])
 			//Flip type
 			SDL_RendererFlip flipType = SDL_FLIP_NONE;
 
-			LButton* gButtons = new LButton[TOTAL_BUTTONS];
+			LButton gButtons[TOTAL_BUTTONS];
 
 			SDL_Rect gSpriteClips[BUTTON_SPRITE_TOTAL];
+
+
+			for (int i = 0; i < TOTAL_BUTTONS; i++)
+			{
+				gButtons[i].setSpriteSheet(&(textures[BUTTON17]));
+			}
 
 			//Set sprites
 			for (int i = 0; i < BUTTON_SPRITE_TOTAL; ++i)
@@ -63,6 +69,8 @@ int main(int argc, char* args[])
 				gSpriteClips[i].y = i * 200;
 				gSpriteClips[i].w = BUTTON_WIDTH;
 				gSpriteClips[i].h = BUTTON_HEIGHT;
+
+				gButtons[i].setSpriteClips(gSpriteClips);
 			}
 
 			//Set buttons in corners
@@ -71,11 +79,8 @@ int main(int argc, char* args[])
 			gButtons[2].setPosition(0, SCREEN_HEIGHT - BUTTON_HEIGHT);
 			gButtons[3].setPosition(SCREEN_WIDTH - BUTTON_WIDTH, SCREEN_HEIGHT - BUTTON_HEIGHT);
 
-			for (int i = 0; i <TOTAL_BUTTONS; ++i)
-			{
-				gButtons[i].setSpriteSheet(&(textures[BUTTON17]));
-				gButtons[i].setSpriteClips(&(gSpriteClips[i]));
-			}
+
+
 
 			//While application is running
 			while (!quit)
@@ -111,8 +116,6 @@ int main(int argc, char* args[])
 			}
 
 
-			//dealloc memory
-			delete[] gButtons;
 		}
 	}
 	//Free resources and close SDL
