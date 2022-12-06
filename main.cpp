@@ -54,7 +54,7 @@ int main(int argc, char* args[])
 
 			LButton gButtons[TOTAL_BUTTONS];
 
-			SDL_Rect gSpriteClips[BUTTON_SPRITE_TOTAL];
+			SDL_Rect gSpriteClips[LButton::BUTTON_SPRITE_TOTAL];
 
 
 			for (int i = 0; i < TOTAL_BUTTONS; i++)
@@ -64,7 +64,7 @@ int main(int argc, char* args[])
 			}
 
 			//Set sprites
-			for (int i = 0; i < BUTTON_SPRITE_TOTAL; ++i)
+			for (int i = 0; i < LButton::BUTTON_SPRITE_TOTAL; ++i)
 			{
 				gSpriteClips[i].x = 0;
 				gSpriteClips[i].y = i * 200;
