@@ -25,6 +25,8 @@ void closeTextures(std::vector<LTexture>* textures, SDL_Renderer*& gRenderer, SD
 
 bool LoadTextures(std::vector<LTexture>* textures);
 
-
+#if defined(SDL_TTF_MAJOR_VERSION)
 bool loadMediaTTF(LTexture* texture);
+
 void closeTTF(LTexture* texture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow);
+#endif

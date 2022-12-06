@@ -123,6 +123,9 @@ std::string getTexturePath(Textures texture)
 		case ARROW:
 			return "resources/15/arrow.png";
 
+		case BUTTON17:
+			return "resources/17/button.png";
+
 		case BACKGROUND:
 			return "resources/10/background.png";
 
@@ -307,6 +310,9 @@ void closeTextures(std::vector<LTexture>* textures, SDL_Renderer*& gRenderer, SD
 	close(gRenderer, gWindow);
 }
 
+
+
+#if defined(SDL_TTF_MAJOR_VERSION)
 bool loadMediaTTF(LTexture* texture)
 {
 	//Loading success flag
@@ -353,3 +359,4 @@ void closeTTF(LTexture* texture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
 	IMG_Quit();
 	SDL_Quit();
 }
+#endif

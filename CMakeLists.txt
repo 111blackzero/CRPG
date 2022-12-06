@@ -8,7 +8,11 @@ find_package(SDL2_ttf CONFIG REQUIRED)
 find_package(SDL2_mixer CONFIG REQUIRED)
 find_package(SDL2_net CONFIG REQUIRED)
 
-add_executable(main main.cpp "main.h" "util.cpp" "util.h" "global.h" "texture.cpp" "texture.h" "RenderWindow.cpp" "RenderWindow.h")
+add_executable(main main.cpp "main.h" 
+                "util.cpp" "util.h" "global.h" 
+                "texture.cpp" "texture.h" 
+                "RenderWindow.cpp" "RenderWindow.h"
+                "LButton.h" "LButton.cpp")
 
 target_link_libraries(main PRIVATE 
     $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>

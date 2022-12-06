@@ -55,6 +55,7 @@ bool LTexture::loadFromFile(std::string path)
     return mTexture != NULL;
 }
 
+#if defined(SDL_TTF_MAJOR_VERSION)
 bool LTexture::loadFromRenderedText(std::string textureText, SDL_Color textColor)
 {
     //Get rid of preexisting texture
@@ -88,6 +89,7 @@ bool LTexture::loadFromRenderedText(std::string textureText, SDL_Color textColor
     //Return success
     return mTexture != NULL;
 }
+#endif
 
 void LTexture::free()
 {

@@ -12,13 +12,6 @@ int main(int argc, char* args[])
 	//The window we'll be rendering to
 	SDL_Window* gWindow = NULL;
 
-	//The surface contained by the window
-	SDL_Surface* gScreenSurface = NULL;
-
-
-	//Current displayed texture
-	SDL_Texture* gTexture = NULL;
-
 	//Scene textures
 	// LTexture gFooTexture;
 	// LTexture gBackgroundTexture;
@@ -41,7 +34,7 @@ int main(int argc, char* args[])
 	else
 	{
 		//Load media
-		if (!loadMediaTTF(&gTextTexture))
+		if (!LoadTextures(&textures))
 		{
 			printf("Failed to load media!\n");
 		}
@@ -59,6 +52,31 @@ int main(int argc, char* args[])
 			//Flip type
 			SDL_RendererFlip flipType = SDL_FLIP_NONE;
 
+			LButton* gButtons = new LButton[TOTAL_BUTTONS];
+
+			SDL_Rect gSpriteClips[BUTTON_SPRITE_TOTAL];
+
+			//Set sprites
+			for (int i = 0; i < BUTTON_SPRITE_TOTAL; ++i)
+			{
+				gSpriteClips[i].x = 0;
+				gSpriteClips[i].y = i * 200;
+				gSpriteClips[i].w = BUTTON_WIDTH;
+				gSpriteClips[i].h = BUTTON_HEIGHT;
+			}
+
+			//Set buttons in corners
+			gButtons[0].setPosition(0, 0);
+			gButtons[1].setPosition(SCREEN_WIDTH - BUTTON_WIDTH, 0);
+			gButtons[2].setPosition(0, SCREEN_HEIGHT - BUTTON_HEIGHT);
+			gButtons[3].setPosition(SCREEN_WIDTH - BUTTON_WIDTH, SCREEN_HEIGHT - BUTTON_HEIGHT);
+
+			for (int i = 0; i <TOTAL_BUTTONS; ++i)
+			{
+				gButtons[i].setSpriteSheet(&(textures[BUTTON17]));
+				gButtons[i].setSpriteClips(&(gSpriteClips[i]));
+			}
+
 			//While application is running
 			while (!quit)
 			{
@@ -70,18 +88,31 @@ int main(int argc, char* args[])
 					{
 						quit = true;
 					}
+
+					//Handle button events
+					for (int i = 0; i < TOTAL_BUTTONS; i++)
+					{
+						gButtons[i].handleEvent(&e);
+					}
 				}
 
 				//Clear screen
 				SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0xFF);
 				SDL_RenderClear(gRenderer);
 
-				//Render current frame
-				gTextTexture.render((SCREEN_WIDTH - gTextTexture.getWidth()) / 2, (SCREEN_HEIGHT - gTextTexture.getHeight()) / 2);
+				//Render buttons
+				for (int i = 0; i < TOTAL_BUTTONS; i++)
+				{
+					gButtons[i].render();
+				}
 
 				//Update screen
 				SDL_RenderPresent(gRenderer);
 			}
+
+
+			//dealloc memory
+			delete[] gButtons;
 		}
 	}
 	//Free resources and close SDL
