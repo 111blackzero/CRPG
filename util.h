@@ -1,11 +1,14 @@
 #pragma once
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
+#include <SDL_mixer.h>
+
 #include <SDL_ttf.h>
 #include "global.h"
 #include <iostream>
 #include <vector>
 #include "texture.h"
+#include "sounds.h"
 
 bool init(SDL_Window*& gWindow, SDL_Surface*& gScreenSurface);
 
@@ -24,6 +27,12 @@ void closeTexture(SDL_Texture*& gTexture, SDL_Renderer*& gRenderer, SDL_Window*&
 void closeTextures(std::vector<LTexture>* textures, SDL_Renderer*& gRenderer, SDL_Window*& gWindow);
 
 bool LoadTextures(std::vector<LTexture>* textures);
+
+bool loadSounds(std::vector<LSounds>* sounds);
+
+void freeSounds(std::vector<LSounds>* sounds);
+
+void close(SDL_Renderer*& gRenderer, SDL_Window*& gWindow);
 
 #if defined(SDL_TTF_MAJOR_VERSION)
 bool loadMediaTTF(LTexture* texture);

@@ -1,4 +1,7 @@
 #pragma once
+#include <SDL.h>
+#include <SDL_ttf.h>
+
 //Screen dimension constants
 const int SCREEN_WIDTH = 640;
 const int SCREEN_HEIGHT = 480;
@@ -36,10 +39,10 @@ enum Textures
 	LEFT18,
 	RIGHT18,
 	UP18,
+	PROMPT21,
 	BACKGROUND,
 	Textures_MAX=BACKGROUND
 };
-
 
 extern SDL_Renderer* gRenderer;
 

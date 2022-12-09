@@ -46,7 +46,7 @@ bool init(SDL_Window*& gWindow, SDL_Renderer*& gRenderer)
 	bool success = true;
 
 	//Initialize SDL
-	if (SDL_Init(SDL_INIT_VIDEO) < 0)
+	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0)
 	{
 		printf("SDL could not initialize! SDL Error: %s\n", SDL_GetError());
 		success = false;
@@ -88,12 +88,21 @@ bool init(SDL_Window*& gWindow, SDL_Renderer*& gRenderer)
 					success = false;
 				}
 
+				//Initialize SDL_mixer
+				if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
+				{
+					printf("SDL_mixer could not initialize! SDL_mixer Error: %s\n", Mix_GetError());
+					success = false;
+				}
+
+				#if defined(SDL_TTF_MAJOR_VERSION)
 				//Initialize SDL_ttf
 				if (TTF_Init() == -1)
 				{
 					printf("SDL_ttf could not initialize! SDL_ttf Error: %s\n", TTF_GetError());
 					success = false;
 				}
+				#endif		
 			}
 		}
 	}
@@ -144,6 +153,8 @@ std::string getTexturePath(Textures texture)
 		case BACKGROUND:
 			return "resources/10/background.png";
 
+		case PROMPT21:
+			return "resources/21/prompt.png";
 
 		default:
 			std::cout << "FAIL";
@@ -184,6 +195,58 @@ void freeTextures(std::vector<LTexture>* textures)
 
 }
 
+bool loadSounds(std::vector<LSounds>* sounds)
+{
+	//Loading success flag
+	bool success = true;
+
+	for (int i = 0; i < LSounds::SOUNDS_MAX + 1; i++)
+	{
+		sounds->push_back(LSounds());
+	}
+
+	//load musics
+	for (int sound = 0;  sound< LSounds::MUSIC_MAX+1; sound++)
+	{
+		//Load music
+		if (!((*sounds)[sound].loadMusicFromFile(static_cast<LSounds::Sounds>(sound))))
+		{
+			printf("Failed to load music ,id :%d!\n", sound);
+			success = false;
+		}
+		else
+		{
+			std::cout << sound << "\n";
+		}
+	}
+
+	//load chunk
+	for (int sound = LSounds::MUSIC_MAX + 1; sound < LSounds::CHUNK_MAX + 1; sound++)
+	{
+		//Load 
+		if (!((*sounds)[sound].loadChunkFromFile(static_cast<LSounds::Sounds>(sound))))
+		{
+			printf("Failed to load sound ,id :%d!\n", sound);
+			success = false;
+		}
+		else
+		{
+			std::cout << sound << "\n";
+		}
+	}
+
+
+	return success;
+}
+
+
+void freeSounds(std::vector<LSounds>* sounds)
+{
+	for (int i = 0; i < LSounds::SOUNDS_MAX + 1; i++)
+	{
+		(*sounds)[i].free();
+	}
+}
 
 SDL_Surface* loadSurface(std::string path, SDL_Surface* const& gScreenSurface)
 {
@@ -353,6 +416,8 @@ bool loadMediaTTF(LTexture* texture)
 
 	return success;
 }
+
+
 
 void closeTTF(LTexture* texture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
 {

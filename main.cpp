@@ -20,11 +20,9 @@ int main(int argc, char* args[])
 	//Rendered texture
 	LTexture gTextTexture;
 
-	//Modulation components
-	Uint8 r = 255;
-	Uint8 g = 255;
-	Uint8 b = 255;
-	Uint8 a = 255;
+	//The music that will be played
+	std::vector<LSounds> sounds;
+
 
 	//Start up SDL and create window
 	if (!init(gWindow, gRenderer))
@@ -36,10 +34,18 @@ int main(int argc, char* args[])
 		//Load media
 		if (!LoadTextures(&textures))
 		{
-			printf("Failed to load media!\n");
+			printf("Failed to load textures!\n");
+		}
+		else if (!loadSounds(&sounds))
+		{
+			printf("Failed to load sounds!\n");
 		}
 		else
 		{
+			for (int i = 0; i < LSounds::SOUNDS_MAX+1; i++)
+			{
+				std::cout<<sounds[i].getSoundPath(static_cast<LSounds::Sounds>(i)) <<"\n";
+			}
 			//Main loop flag
 			bool quit = false;
 
@@ -66,27 +72,22 @@ int main(int argc, char* args[])
 						quit = true;
 					}
 
+					currentTexture = PROMPT21;
+
+
 					//Set texture based on current keystate
 					const Uint8* currentKeyStates = SDL_GetKeyboardState(NULL);
-					if (currentKeyStates[SDL_SCANCODE_UP])
+					
+					for (int i = 0; i < LSounds::SOUNDS_MAX + 1;i++)
 					{
-						currentTexture = UP18;
+						sounds[i].handleKeyState(currentKeyStates);
 					}
-					else if (currentKeyStates[SDL_SCANCODE_DOWN])
+
+					//handle halt
+					if (currentKeyStates[SDL_SCANCODE_0] == 1)
 					{
-						currentTexture = DOWN18;
-					}
-					else if (currentKeyStates[SDL_SCANCODE_LEFT])
-					{
-						currentTexture = LEFT18;
-					}
-					else if (currentKeyStates[SDL_SCANCODE_RIGHT])
-					{
-						currentTexture = RIGHT18;
-					}
-					else
-					{
-						currentTexture = PRESS18;
+						Mix_HaltMusic();
+						LSounds::clearCurrentMusic();
 					}
 				}
 
@@ -105,8 +106,14 @@ int main(int argc, char* args[])
 		}
 	}
 	//Free resources and close SDL
-	closeTTF(&gTextTexture,gRenderer,gWindow);
+	//closeTTF(&gTextTexture,gRenderer,gWindow);
 
+	//quit mixer
+	freeSounds(&sounds);
+	Mix_Quit();
+
+	//quit window
+	closeTextures(&textures,gRenderer, gWindow);
 
 	return 0;
 }
