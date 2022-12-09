@@ -126,6 +126,21 @@ std::string getTexturePath(Textures texture)
 		case BUTTON17:
 			return "resources/17/button.png";
 
+		case PRESS18:
+			return "resources/18/press.png";
+
+		case DOWN18:
+			return "resources/18/down.png"; 
+
+		case LEFT18:
+			return "resources/18/left.png"; 
+
+		case RIGHT18:
+			return "resources/18/right.png"; 
+
+		case UP18:
+			return "resources/18/up.png"; 
+
 		case BACKGROUND:
 			return "resources/10/background.png";
 

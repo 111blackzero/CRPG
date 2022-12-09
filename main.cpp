@@ -52,35 +52,7 @@ int main(int argc, char* args[])
 			//Flip type
 			SDL_RendererFlip flipType = SDL_FLIP_NONE;
 
-			LButton gButtons[TOTAL_BUTTONS];
-
-			SDL_Rect gSpriteClips[LButton::BUTTON_SPRITE_TOTAL];
-
-
-			for (int i = 0; i < TOTAL_BUTTONS; i++)
-			{
-				gButtons[i].setSpriteSheet(&(textures[BUTTON17]));
-				gButtons[i].setSpriteClips(gSpriteClips);
-			}
-
-			//Set sprites
-			for (int i = 0; i < LButton::BUTTON_SPRITE_TOTAL; ++i)
-			{
-				gSpriteClips[i].x = 0;
-				gSpriteClips[i].y = i * 200;
-				gSpriteClips[i].w = BUTTON_WIDTH;
-				gSpriteClips[i].h = BUTTON_HEIGHT;
-
-			}
-
-			//Set buttons in corners
-			gButtons[0].setPosition(0, 0);
-			gButtons[1].setPosition(SCREEN_WIDTH - BUTTON_WIDTH, 0);
-			gButtons[2].setPosition(0, SCREEN_HEIGHT - BUTTON_HEIGHT);
-			gButtons[3].setPosition(SCREEN_WIDTH - BUTTON_WIDTH, SCREEN_HEIGHT - BUTTON_HEIGHT);
-
-
-
+			Textures currentTexture = BACKGROUND;
 
 			//While application is running
 			while (!quit)
@@ -94,10 +66,27 @@ int main(int argc, char* args[])
 						quit = true;
 					}
 
-					//Handle button events
-					for (int i = 0; i < TOTAL_BUTTONS; i++)
+					//Set texture based on current keystate
+					const Uint8* currentKeyStates = SDL_GetKeyboardState(NULL);
+					if (currentKeyStates[SDL_SCANCODE_UP])
 					{
-						gButtons[i].handleEvent(&e);
+						currentTexture = UP18;
+					}
+					else if (currentKeyStates[SDL_SCANCODE_DOWN])
+					{
+						currentTexture = DOWN18;
+					}
+					else if (currentKeyStates[SDL_SCANCODE_LEFT])
+					{
+						currentTexture = LEFT18;
+					}
+					else if (currentKeyStates[SDL_SCANCODE_RIGHT])
+					{
+						currentTexture = RIGHT18;
+					}
+					else
+					{
+						currentTexture = PRESS18;
 					}
 				}
 
@@ -105,11 +94,8 @@ int main(int argc, char* args[])
 				SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0xFF);
 				SDL_RenderClear(gRenderer);
 
-				//Render buttons
-				for (int i = 0; i < TOTAL_BUTTONS; i++)
-				{
-					gButtons[i].render();
-				}
+				//Render current texture
+				textures[currentTexture].render(0, 0);
 
 				//Update screen
 				SDL_RenderPresent(gRenderer);
