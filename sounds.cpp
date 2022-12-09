@@ -89,31 +89,10 @@ bool LSounds::loadChunkFromFile(Sounds sound)
 	return success;
 }
 
-void LSounds::handleKeyState(const Uint8*& state)
+
+void LSounds::playChunk()
 {
-	if (music == NULL && chunk == NULL)
-	{
-		std::cout << "No loaded sound!\n";
-		return;
-	}
-
-
-	//handle effect
-
-	int soundKeyState = mapSoundtoState(loadedSound);
-
-	//key doesnt correspond to state
-	if (soundKeyState == -1)
-	{
-		//do nothing
-		return;
-	}
-
-	if (chunk!=NULL && state[soundKeyState] ==1)
-	{
-		Mix_PlayChannel(-1, chunk, 0);
-	}
-	
+	Mix_PlayChannel(-1, chunk, 0);
 }
 
 void LSounds::playMusic()

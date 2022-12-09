@@ -58,7 +58,7 @@ int main(int argc, char* args[])
 			//Flip type
 			SDL_RendererFlip flipType = SDL_FLIP_NONE;
 
-			Textures currentTexture = BACKGROUND;
+			Textures currentTexture = PROMPT21;
 
 			//While application is running
 			while (!quit)
@@ -71,36 +71,55 @@ int main(int argc, char* args[])
 					{
 						quit = true;
 					}
-
-					currentTexture = PROMPT21;
-
-
-					//Set texture based on current keystate
-					const Uint8* currentKeyStates = SDL_GetKeyboardState(NULL);
-					
-					for (int i = 0; i < LSounds::SOUNDS_MAX + 1;i++)
+					else if (e.type == SDL_KEYDOWN)
 					{
-						sounds[i].handleKeyState(currentKeyStates);
+						switch (e.key.keysym.sym)
+						{
+							//Play high sound effect
+						case SDLK_1:
+							sounds[LSounds::HIGH21].playChunk();
+							break;
+
+							//Play medium sound effect
+						case SDLK_2:
+							sounds[LSounds::MEDIUM21].playChunk();
+							break;
+
+							//Play low sound effect
+						case SDLK_3:
+							sounds[LSounds::LOW21].playChunk();
+							break;
+
+							//Play scratch sound effect
+						case SDLK_4:
+							sounds[LSounds::SCRATCH21].playChunk();
+							break;
+						case SDLK_9:
+							sounds[LSounds::MUSIC21].playMusic();
+							break;
+
+						case SDLK_0:
+							//Stop the music
+							Mix_HaltMusic();
+							LSounds::clearCurrentMusic();
+							break;
+
+						}
+
 					}
 
-					//handle halt
-					if (currentKeyStates[SDL_SCANCODE_0] == 1)
-					{
-						Mix_HaltMusic();
-						LSounds::clearCurrentMusic();
-					}
+					//Clear screen
+					SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0xFF);
+					SDL_RenderClear(gRenderer);
+
+					//Render current texture
+					textures[currentTexture].render(0, 0);
+
+					//Update screen
+					SDL_RenderPresent(gRenderer);
 				}
-
-				//Clear screen
-				SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0xFF);
-				SDL_RenderClear(gRenderer);
-
-				//Render current texture
-				textures[currentTexture].render(0, 0);
-
-				//Update screen
-				SDL_RenderPresent(gRenderer);
 			}
+
 
 
 		}

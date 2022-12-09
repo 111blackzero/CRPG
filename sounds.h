@@ -35,7 +35,7 @@ public:
 
 	bool loadChunkFromFile(Sounds sound);
 
-	void handleKeyState(const Uint8*& state);
+	//void handleKeyState(const Uint8*& state);
 
 	int mapSoundtoState(int sound);
 	
@@ -47,6 +47,8 @@ public:
 	Mix_Music* getMusic();
 
 	void playMusic();
+
+	void playChunk();
 
 	static void clearCurrentMusic();
 
