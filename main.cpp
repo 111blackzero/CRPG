@@ -21,6 +21,8 @@ int main(int argc, char* args[])
 	//Rendered texture
 	LTexture gTextTexture;
 	LTexture gTimeTextTexture;
+	LTexture gStartPromptTexture;
+	LTexture gPausePromptTexture;
 
 	//The music that will be played
 	std::vector<LSounds> sounds;
@@ -54,10 +56,17 @@ int main(int argc, char* args[])
 				//Set text color as black
 				SDL_Color textColor = { 0, 0, 0, 255 };
 
-				//Load prompt texture
-				if (!gPromptTextTexture.loadFromRenderedText("Press Enter to Reset Start Time.", textColor))
+
+				//Load stop prompt texture
+				if (!gStartPromptTexture.loadFromRenderedText("Press S to Start or Stop the Timer", textColor))
 				{
-					printf("Unable to render prompt texture!\n");
+					printf("Unable to render start/stop prompt texture!\n");
+				}
+
+				//Load pause prompt texture
+				if (!gPausePromptTexture.loadFromRenderedText("Press P to Pause or Unpause the Timer", textColor))
+				{
+					printf("Unable to render pause/unpause prompt texture!\n");
 				}
 
 				for (int i = 0; i < LSounds::SOUNDS_MAX + 1; i++)
@@ -70,8 +79,8 @@ int main(int argc, char* args[])
 				//Event handler
 				SDL_Event e;
 
-				//Current time start time
-				Uint32 startTime = 0;
+				//The application timer
+				LTimer timer;
 
 				//In memory text stream
 				std::stringstream timeText;
@@ -87,17 +96,39 @@ int main(int argc, char* args[])
 						{
 							quit = true;
 						}
-						//Reset start time on return keypress
-						else if (e.type == SDL_KEYDOWN && e.key.keysym.sym == SDLK_RETURN)
+						else if (e.type == SDL_KEYDOWN)
 						{
-							startTime = SDL_GetTicks();
+							//Start/stop
+							if (e.key.keysym.sym == SDLK_s)
+							{
+								if (timer.isStarted())
+								{
+									timer.stop();
+								}
+								else
+								{
+									timer.start();
+								}
+							}
+							//Pause/unpause
+							else if (e.key.keysym.sym == SDLK_p)
+							{
+								if (timer.isPaused())
+								{
+									timer.unpause();
+								}
+								else
+								{
+									timer.pause();
+								}
+							}
 						}
 
 					}
 
 					//Set text to be rendered
 					timeText.str("");
-					timeText << "Milliseconds since start time " << SDL_GetTicks() - startTime;
+					timeText << "Seconds since start time " << (timer.getTicks() / 1000.f);
 
 					//Render text
 					if (!gTimeTextTexture.loadFromRenderedText(timeText.str().c_str(), textColor))
@@ -110,8 +141,9 @@ int main(int argc, char* args[])
 					SDL_RenderClear(gRenderer);
 
 					//Render textures
-					gPromptTextTexture.render((SCREEN_WIDTH - gPromptTextTexture.getWidth()) / 2, 0);
-					gTimeTextTexture.render((SCREEN_WIDTH - gPromptTextTexture.getWidth()) / 2, (SCREEN_HEIGHT - gPromptTextTexture.getHeight()) / 2);
+					gStartPromptTexture.render((SCREEN_WIDTH - gStartPromptTexture.getWidth()) / 2, 0);
+					gPausePromptTexture.render((SCREEN_WIDTH - gPausePromptTexture.getWidth()) / 2, gStartPromptTexture.getHeight());
+					gTimeTextTexture.render((SCREEN_WIDTH - gTimeTextTexture.getWidth()) / 2, (SCREEN_HEIGHT - gTimeTextTexture.getHeight()) / 2);
 
 					//Update screen
 					SDL_RenderPresent(gRenderer);
