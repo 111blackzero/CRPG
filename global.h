@@ -40,6 +40,7 @@ enum Textures
 	RIGHT18,
 	UP18,
 	PROMPT21,
+	DOT26,
 	BACKGROUND,
 	Textures_MAX=BACKGROUND
 };

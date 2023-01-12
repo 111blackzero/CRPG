@@ -13,3 +13,4 @@
 #include "texture.h"
 #include "LButton.h"
 #include "timer.h"
+#include "dot.h"

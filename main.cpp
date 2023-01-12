@@ -79,11 +79,9 @@ int main(int argc, char* args[])
 				//Event handler
 				SDL_Event e;
 
-				//The application timer
-				LTimer timer;
-
-				//In memory text stream
-				std::stringstream timeText;
+				//The dot that will be moving around on the screen
+				Dot dot;
+				dot.setTexture(&(textures[DOT26]));
 
 				//While application is running
 				while (!quit)
@@ -96,54 +94,20 @@ int main(int argc, char* args[])
 						{
 							quit = true;
 						}
-						else if (e.type == SDL_KEYDOWN)
-						{
-							//Start/stop
-							if (e.key.keysym.sym == SDLK_s)
-							{
-								if (timer.isStarted())
-								{
-									timer.stop();
-								}
-								else
-								{
-									timer.start();
-								}
-							}
-							//Pause/unpause
-							else if (e.key.keysym.sym == SDLK_p)
-							{
-								if (timer.isPaused())
-								{
-									timer.unpause();
-								}
-								else
-								{
-									timer.pause();
-								}
-							}
-						}
+						//Handle input for the dot
+						dot.handleEvent(e);
 
 					}
 
-					//Set text to be rendered
-					timeText.str("");
-					timeText << "Seconds since start time " << (timer.getTicks() / 1000.f);
-
-					//Render text
-					if (!gTimeTextTexture.loadFromRenderedText(timeText.str().c_str(), textColor))
-					{
-						printf("Unable to render time texture!\n");
-					}
+					//Move the dot
+					dot.move();
 
 					//Clear screen
 					SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0xFF);
 					SDL_RenderClear(gRenderer);
 
-					//Render textures
-					gStartPromptTexture.render((SCREEN_WIDTH - gStartPromptTexture.getWidth()) / 2, 0);
-					gPausePromptTexture.render((SCREEN_WIDTH - gPausePromptTexture.getWidth()) / 2, gStartPromptTexture.getHeight());
-					gTimeTextTexture.render((SCREEN_WIDTH - gTimeTextTexture.getWidth()) / 2, (SCREEN_HEIGHT - gTimeTextTexture.getHeight()) / 2);
+					//Render objects
+					dot.render();
 
 					//Update screen
 					SDL_RenderPresent(gRenderer);

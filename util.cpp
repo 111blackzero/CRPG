@@ -156,6 +156,9 @@ std::string getTexturePath(Textures texture)
 		case PROMPT21:
 			return "resources/21/prompt.png";
 
+		case DOT26:
+			return "resources/26/dot.bmp";
+
 		default:
 			std::cout << "FAIL";
 			return "FAILURE!!";
