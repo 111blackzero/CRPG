@@ -7,6 +7,7 @@
 #include <iostream>
 #include <memory>
 #include <vector>
+#include <sstream>
 #include "global.h"
 #include "util.h"
 #include "texture.h"
