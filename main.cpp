@@ -8,10 +8,11 @@ SDL_Renderer* gRenderer = NULL;
 LTexture gPromptTextTexture;
 TTF_Font* gFont = NULL;
 
+
 int main(int argc, char* args[])
 {
-	//The window we'll be rendering to
-	SDL_Window* gWindow = NULL;
+	//Our custom window
+	LWindow gWindow;
 
 	//Scene textures
 	// LTexture gFooTexture;
@@ -94,6 +95,9 @@ int main(int argc, char* args[])
 						{
 							quit = true;
 						}
+
+						//Handle window events
+						gWindow.handleEvent(e);
 						//Handle input for the dot
 						dot.handleEvent(e);
 

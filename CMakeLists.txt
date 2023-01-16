@@ -12,7 +12,7 @@ add_executable(main main.cpp "main.h"
                 "util.cpp" "util.h" "global.h" 
                 "texture.cpp" "texture.h" 
                 "RenderWindow.cpp" "RenderWindow.h"
-                "LButton.h" "LButton.cpp" "sounds.cpp" "sounds.h" "timer.cpp" "timer.h" "dot.h" "dot.cpp")
+                "LButton.h" "LButton.cpp" "sounds.cpp" "sounds.h" "timer.cpp" "timer.h" "dot.h" "dot.cpp" "LWindow.h" "LWindow.cpp")
 
 target_link_libraries(main PRIVATE 
     $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>

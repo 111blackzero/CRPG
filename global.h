@@ -41,6 +41,7 @@ enum Textures
 	UP18,
 	PROMPT21,
 	DOT26,
+	WINDOW35,
 	BACKGROUND,
 	Textures_MAX=BACKGROUND
 };
