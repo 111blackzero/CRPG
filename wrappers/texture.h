@@ -4,7 +4,7 @@
 #include <SDL_ttf.h>
 #include <cmath>
 #include <iostream>
-#include "global.h"
+#include "../global.h"
 
 // wrapper class for texture
 class LTexture

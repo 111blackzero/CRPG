@@ -1,6 +1,6 @@
-#include "dot.h"
+#include "pon.h"
 
-Dot::Dot()
+Pon::Pon()
 {
     //Initialize the offsets
     mPosX = 0;
@@ -11,12 +11,14 @@ Dot::Dot()
     mVelY = 0;
 }
 
-void Dot::setTexture(LTexture* dotTexture)
+void Pon::setTexture(LTexture* dotTexture)
 {
-    gDotTexture = dotTexture;
+    gPonTexture[0] = dotTexture;
+    gPonTexture[1] = dotTexture + 1;
+    gPonTexture[2] = dotTexture + 2;
 }
 
-void Dot::handleEvent(SDL_Event& e)
+void Pon::handleEvent(SDL_Event& e)
 {
     //If a key was pressed
     if (e.type == SDL_KEYDOWN && e.key.repeat == 0)
@@ -44,7 +46,7 @@ void Dot::handleEvent(SDL_Event& e)
     }
 }
 
-void Dot::move()
+void Pon::move()
 {
     //Move the dot left or right
     mPosX += mVelX;
@@ -66,8 +68,8 @@ void Dot::move()
     }
 }
 
-void Dot::render()
+void Pon::render(int frame)
 {
     //Show the dot
-    gDotTexture->render(mPosX, mPosY);
+    gPonTexture[frame]->render(mPosX, mPosY);
 }

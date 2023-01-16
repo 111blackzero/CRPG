@@ -42,6 +42,10 @@ enum Textures
 	PROMPT21,
 	DOT26,
 	WINDOW35,
+
+	RAKKYO_L,
+	RAKKYO_M,
+	RAKKYO_R,
 	BACKGROUND,
 	Textures_MAX=BACKGROUND
 };

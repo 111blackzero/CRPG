@@ -3,7 +3,7 @@
 
 #include <SDL_mixer.h>
 
-#include "global.h"
+#include "../global.h"
 #include <iostream>
 #include <vector>
 

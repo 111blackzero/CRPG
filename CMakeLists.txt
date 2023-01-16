@@ -9,10 +9,10 @@ find_package(SDL2_mixer CONFIG REQUIRED)
 find_package(SDL2_net CONFIG REQUIRED)
 
 add_executable(main main.cpp "main.h" 
-                "util.cpp" "util.h" "global.h" 
-                "texture.cpp" "texture.h" 
+                "wrappers/util.cpp" "wrappers/util.h" "global.h" 
+                "wrappers/texture.cpp" "wrappers/texture.h" 
                 "RenderWindow.cpp" "RenderWindow.h"
-                "LButton.h" "LButton.cpp" "sounds.cpp" "sounds.h" "timer.cpp" "timer.h" "dot.h" "dot.cpp" "LWindow.h" "LWindow.cpp")
+                "wrappers/LButton.h" "wrappers/LButton.cpp" "wrappers/sounds.cpp" "wrappers/sounds.h" "wrappers/timer.cpp" "wrappers/timer.h" "wrappers/dot.h" "wrappers/dot.cpp" "wrappers/LWindow.h" "wrappers/LWindow.cpp" "wrappers/pon.h" "wrappers/pon.cpp")
 
 target_link_libraries(main PRIVATE 
     $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>

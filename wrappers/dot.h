@@ -1,6 +1,6 @@
 #pragma once
 #include <SDL.h>
-#include "global.h"
+#include "../global.h"
 #include "texture.h"
 
 //The dot that will move around on the screen

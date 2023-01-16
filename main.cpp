@@ -81,12 +81,14 @@ int main(int argc, char* args[])
 				SDL_Event e;
 
 				//The dot that will be moving around on the screen
-				Dot dot;
-				dot.setTexture(&(textures[DOT26]));
+				Pon pon;
+				pon.setTexture(&(textures[RAKKYO_L]));
 
 				//While application is running
 				while (!quit)
 				{
+					static int frame = 0;
+					
 					//Handle events on queue
 					while (SDL_PollEvent(&e) != 0)
 					{
@@ -99,22 +101,31 @@ int main(int argc, char* args[])
 						//Handle window events
 						gWindow.handleEvent(e);
 						//Handle input for the dot
-						dot.handleEvent(e);
+						pon.handleEvent(e);
 
 					}
 
 					//Move the dot
-					dot.move();
+					pon.move();
 
 					//Clear screen
-					SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0xFF);
+					SDL_SetRenderDrawColor(gRenderer, 0x00, 0x00, 0x00, 0x00);
 					SDL_RenderClear(gRenderer);
 
 					//Render objects
-					dot.render();
+					pon.render(frame/6);
 
 					//Update screen
 					SDL_RenderPresent(gRenderer);
+
+					//Go to next frame
+					++frame;
+
+					//Cycle animation
+					if (frame / 6 >= 3)
+					{
+						frame = 0;
+					}
 				}
 
 			}

@@ -4,7 +4,7 @@
 #include <SDL_mixer.h>
 
 #include <SDL_ttf.h>
-#include "global.h"
+#include "../global.h"
 #include <iostream>
 #include <vector>
 #include "texture.h"

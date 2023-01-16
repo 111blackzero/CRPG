@@ -9,9 +9,9 @@
 #include <vector>
 #include <sstream>
 #include "global.h"
-#include "util.h"
-#include "texture.h"
-#include "LButton.h"
-#include "timer.h"
-#include "dot.h"
-#include "LWindow.h"
+#include "wrappers/util.h"
+#include "wrappers/texture.h"
+#include "wrappers/LButton.h"
+#include "wrappers/timer.h"
+#include "wrappers/pon.h"
+#include "wrappers/LWindow.h"

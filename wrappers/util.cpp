@@ -232,6 +232,15 @@ std::string getTexturePath(Textures texture)
 		case WINDOW35:
 			return "resources/35/window.png";
 
+		case RAKKYO_L:
+			return "resources/pon/rakkyo_l.png";
+
+		case RAKKYO_M:
+			return "resources/pon/rakkyo_m.png";
+
+		case RAKKYO_R:
+			return "resources/pon/rakkyo_r.png";
+
 		default:
 			std::cout << "FAIL";
 			return "FAILURE!!";

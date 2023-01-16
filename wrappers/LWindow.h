@@ -5,7 +5,7 @@
 #include <SDL_ttf.h>
 #include <cmath>
 #include <iostream>
-#include "global.h"
+#include "../global.h"
 #include "texture.h"
 #include <sstream>
 
