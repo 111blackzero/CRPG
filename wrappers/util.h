@@ -45,3 +45,7 @@ bool loadMediaTTF(LTexture* texture);
 
 void closeTTF(LTexture* texture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow);
 #endif
+
+char* getFontPath();
+
+char* getText(Text text);

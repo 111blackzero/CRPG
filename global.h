@@ -11,8 +11,10 @@ const int BUTTON_WIDTH = 300;
 const int BUTTON_HEIGHT = 200;
 const int TOTAL_BUTTONS = 4;
 
-
-
+//テキストボックス
+const int outlineWidth = 3;
+extern SDL_Rect insideTextbox;
+extern SDL_Rect outsideTextbox;
 
 //Key press surfaces constants
 enum KeyPressSurfaces
@@ -50,7 +52,16 @@ enum Textures
 	Textures_MAX=BACKGROUND
 };
 
+//ゲーム内のテキスト用
+enum Text
+{
+	ENEMY_APPEARED,
+	ENEMY_OFFENSIVE_POSTURE,
+	TEXT_LENGTH,
+};
+
 extern SDL_Renderer* gRenderer;
 
 //Globally used font
 extern TTF_Font* gFont;
+const int fontSize = 48;
