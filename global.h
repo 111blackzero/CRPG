@@ -16,6 +16,10 @@ const int outlineWidth = 3;
 extern SDL_Rect insideTextbox;
 extern SDL_Rect outsideTextbox;
 
+//“G
+const int PON_WIDTH = SCREEN_WIDTH / 4;
+const int mPosY = SCREEN_HEIGHT / 20;
+
 //Key press surfaces constants
 enum KeyPressSurfaces
 {
