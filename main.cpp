@@ -1,6 +1,8 @@
 //Using SDL and standard IO
 #include "main.h"
 
+SDL_Rect insideTextbox = { SCREEN_WIDTH / 10, SCREEN_HEIGHT / 2 - outlineWidth, SCREEN_WIDTH * 4 / 5, SCREEN_HEIGHT / 2 };
+SDL_Rect outsideTextbox = { insideTextbox.x - outlineWidth, insideTextbox.y - outlineWidth, insideTextbox.w + outlineWidth * 2, insideTextbox.h + outlineWidth * 2 };
 
 //The window renderer
 SDL_Renderer* gRenderer = NULL;
@@ -28,7 +30,6 @@ int main(int argc, char* args[])
 	//The music that will be played
 	std::vector<LSounds> sounds;
 
-
 	//Start up SDL and create window
 	if (!init(gWindow, gRenderer))
 	{
@@ -47,7 +48,7 @@ int main(int argc, char* args[])
 		}
 		else
 		{
-			gFont = TTF_OpenFont("resources/22/lazy.ttf", 28);
+			gFont = TTF_OpenFont(getFontPath(), fontSize);
 			if (gFont == NULL)
 			{
 				printf("Failed to load lazy font! SDL_ttf Error: %s\n", TTF_GetError());
@@ -55,7 +56,7 @@ int main(int argc, char* args[])
 			else
 			{
 				//Set text color as black
-				SDL_Color textColor = { 0, 0, 0, 255 };
+				SDL_Color textColor = { 255, 255, 255, 255 };
 
 
 				//Load stop prompt texture
@@ -84,11 +85,21 @@ int main(int argc, char* args[])
 				Pon pon;
 				pon.setTexture(&(textures[RAKKYO_L]));
 
+				//ゲーム内のテキスト
+				LText text;
+				text.loadText(getText(ENEMY_APPEARED), textColor);
+				
+				/*
+				//テスト用
+				bool textFlag = false;
+				static int textFrame = 0;
+				*/
+
 				//While application is running
 				while (!quit)
 				{
 					static int frame = 0;
-					
+
 					//Handle events on queue
 					while (SDL_PollEvent(&e) != 0)
 					{
@@ -102,7 +113,15 @@ int main(int argc, char* args[])
 						gWindow.handleEvent(e);
 						//Handle input for the dot
 						pon.handleEvent(e);
-
+						
+						/*
+						//テスト用
+						if (e.type == SDL_KEYDOWN) {
+							if (e.key.keysym.sym == SDLK_e) {
+								textFlag = true;
+							}
+						}
+						*/
 					}
 
 					//Move the dot
@@ -114,6 +133,20 @@ int main(int argc, char* args[])
 
 					//Render objects
 					pon.render(frame/6);
+
+					/*
+					//テスト用
+					text.renderTextbox();
+					if (textFlag) {
+						textFrame++;
+						text.renderText(textFrame / 6);
+						if (textFrame > 600)
+						{
+							textFrame = 0;
+							textFlag = false;
+						}
+					}
+					*/
 
 					//Update screen
 					SDL_RenderPresent(gRenderer);
@@ -127,7 +160,6 @@ int main(int argc, char* args[])
 						frame = 0;
 					}
 				}
-
 			}
 
 		}

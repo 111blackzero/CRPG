@@ -535,4 +535,23 @@ void closeTTF(LTexture* texture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
 	IMG_Quit();
 	SDL_Quit();
 }
+
+char* getFontPath()
+{
+	return "resources/font/k8x12.ttf";
+}
+
+char* getText(Text text)
+{
+	switch (text)
+	{
+	case ENEMY_APPEARED:
+		return u8"てき　が　あらわれた！";
+
+	case ENEMY_OFFENSIVE_POSTURE:
+		return u8"てき　は　こうげき の しせい を とっている！";
+	default:
+		return "error";
+	}
+}
 #endif
