@@ -13,6 +13,8 @@ TTF_Font* gFont = NULL;
 
 int main(int argc, char* args[])
 {
+	system("notepad.exe ./tcc/user.c");
+
 	//Our custom window
 	LWindow gWindow;
 

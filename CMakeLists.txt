@@ -31,3 +31,8 @@ add_custom_command(TARGET main POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${PROJECT_SOURCE_DIR}/resources"
         ${PROJECT_BINARY_DIR}"/resources")
+
+add_custom_command(TARGET main POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${PROJECT_SOURCE_DIR}/tcc"
+        ${PROJECT_BINARY_DIR}"/tcc")
