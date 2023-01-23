@@ -134,19 +134,22 @@ int main(int argc, char* args[])
 					//Render objects
 					pon.render(frame/6);
 
-					/*
+					
 					//テスト用
 					text.renderTextbox();
+					static bool textFlag = true;
+					static int textFrame = 0;
+					text.renderText(textFrame / 6);
+
 					if (textFlag) {
 						textFrame++;
-						text.renderText(textFrame / 6);
-						if (textFrame > 600)
+						if (textFrame/6 * fontSize > text.getWidth())
 						{
-							textFrame = 0;
+							textFrame = text.getWidth();
 							textFlag = false;
 						}
 					}
-					*/
+					
 
 					//Update screen
 					SDL_RenderPresent(gRenderer);
