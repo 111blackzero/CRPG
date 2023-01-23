@@ -13,4 +13,4 @@ _deps
 /.vs
 /out/build/x64-Release
 /out/build/x64-Debug-2
-# /resources/font/*
+/resources/font/*
