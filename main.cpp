@@ -58,19 +58,6 @@ int main(int argc, char* args[])
 				//Set text color as black
 				SDL_Color textColor = { 255, 255, 255, 255 };
 
-
-				//Load stop prompt texture
-				if (!gStartPromptTexture.loadFromRenderedText("Press S to Start or Stop the Timer", textColor))
-				{
-					printf("Unable to render start/stop prompt texture!\n");
-				}
-
-				//Load pause prompt texture
-				if (!gPausePromptTexture.loadFromRenderedText("Press P to Pause or Unpause the Timer", textColor))
-				{
-					printf("Unable to render pause/unpause prompt texture!\n");
-				}
-
 				for (int i = 0; i < LSounds::SOUNDS_MAX + 1; i++)
 				{
 					std::cout << sounds[i].getSoundPath(static_cast<LSounds::Sounds>(i)) << "\n";
@@ -111,8 +98,6 @@ int main(int argc, char* args[])
 
 						//Handle window events
 						gWindow.handleEvent(e);
-						//Handle input for the dot
-						pon.handleEvent(e);
 						
 						/*
 						//テスト用
@@ -124,15 +109,12 @@ int main(int argc, char* args[])
 						*/
 					}
 
-					//Move the dot
-					pon.move();
-
 					//Clear screen
 					SDL_SetRenderDrawColor(gRenderer, 0x00, 0x00, 0x00, 0x00);
 					SDL_RenderClear(gRenderer);
 
 					//Render objects
-					pon.render(frame/6);
+					pon.render(frame/40);
 
 					
 					//テスト用
@@ -158,7 +140,7 @@ int main(int argc, char* args[])
 					++frame;
 
 					//Cycle animation
-					if (frame / 6 >= 3)
+					if (frame / 40 >= 3)
 					{
 						frame = 0;
 					}
