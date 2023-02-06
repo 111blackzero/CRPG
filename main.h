@@ -16,5 +16,6 @@
 #include "wrappers/pon.h"
 #include "wrappers/LWindow.h"
 #include "wrappers/text.h"
+#include "wrappers/ResultParser.h"
 
 #include <Windows.h>

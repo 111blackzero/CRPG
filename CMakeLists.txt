@@ -8,11 +8,17 @@ find_package(SDL2_ttf CONFIG REQUIRED)
 find_package(SDL2_mixer CONFIG REQUIRED)
 find_package(SDL2_net CONFIG REQUIRED)
 
-add_executable(main main.cpp "main.h" 
-                "wrappers/util.cpp" "wrappers/util.h" "global.h" 
-                "wrappers/texture.cpp" "wrappers/texture.h" 
-                "RenderWindow.cpp" "RenderWindow.h"
-                "wrappers/LButton.h" "wrappers/LButton.cpp" "wrappers/sounds.cpp" "wrappers/sounds.h" "wrappers/timer.cpp" "wrappers/timer.h" "wrappers/LWindow.h" "wrappers/LWindow.cpp" "wrappers/pon.h" "wrappers/pon.cpp"  "wrappers/text.cpp")
+add_executable(main main.cpp "main.h" "global.h" 
+                "wrappers/util.h"           "wrappers/util.cpp" 
+                "wrappers/texture.h"        "wrappers/texture.cpp" 
+                "RenderWindow.h"            "RenderWindow.cpp" 
+                "wrappers/LButton.h"        "wrappers/LButton.cpp" 
+                "wrappers/sounds.h"         "wrappers/sounds.cpp" 
+                "wrappers/timer.h"          "wrappers/timer.cpp" 
+                "wrappers/LWindow.h"        "wrappers/LWindow.cpp" 
+                "wrappers/pon.h"            "wrappers/pon.cpp"  
+                "wrappers/text.h"           "wrappers/text.cpp" 
+                "wrappers/ResultParser.h"   "wrappers/ResultParser.cpp")
 
 target_link_libraries(main PRIVATE 
     $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
@@ -36,3 +42,8 @@ add_custom_command(TARGET main POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
         "${PROJECT_SOURCE_DIR}/tcc"
         ${PROJECT_BINARY_DIR}"/tcc")
+
+add_custom_command(TARGET main POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${PROJECT_SOURCE_DIR}/bat"
+        ${PROJECT_BINARY_DIR})

@@ -14,7 +14,10 @@ TTF_Font* gFont = NULL;
 int main(int argc, char* args[])
 {
 	system("notepad.exe ./tcc/user.c");
-
+	system("compile.bat");
+	std::vector<std::vector<std::string>> content = loadCSV("./tcc/output.txt");
+	dumpCSV(content);
+	std::cout << content[0][0]<<"\n";
 	//Our custom window
 	LWindow gWindow;
 
