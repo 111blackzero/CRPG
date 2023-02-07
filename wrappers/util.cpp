@@ -241,6 +241,24 @@ std::string getTexturePath(Textures texture)
 		case RAKKYO_R:
 			return "resources/pon/rakkyo_r.png";
 
+		case ATTACK_L:
+			return "resources/pon/atk_l.png";
+
+		case ATTACK_M:
+			return "resources/pon/atk_m.png";
+
+		case ATTACK_R:
+			return "resources/pon/atk_r.png";
+
+		case DAMAGED_L:
+			return "resources/pon/atk_l.png";
+
+		case DAMAGED_M:
+			return "resources/pon/atk_m.png";
+
+		case DAMAGED_R:
+			return "resources/pon/atk_r.png";
+
 		default:
 			std::cout << "FAIL";
 			return "FAILURE!!";
@@ -545,6 +563,79 @@ void closeTTF(LTexture* texture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
 char* getFontPath()
 {
 	return "resources/font/k8x12.ttf";
+}
+
+Text parseEnemyAction(std::string action)
+{
+	if (action == "ATTACK")
+	{
+		return ENEMY_OFFENSIVE_POSTURE;
+	}
+	else if (action == "IDLE")
+	{
+		return ENEMY_IDLE_POSTURE;
+	}
+	else if (action == "DEFEND")
+	{
+		return ENEMY_DEFENSIVE_POSTURE;
+	}
+	else if (action == "DEAD")
+	{
+		return ENEMY_DEAD;
+	}
+}
+
+Text parsePlayerAction(std::string action)
+{
+	if (action == "ATTACKED")
+	{
+		return PLAYER_ATTACK;
+	}
+	else if (action == "DEFENDED")
+	{
+		return PLAYER_DEFEND;
+	}
+	else if (action == "DEAD")
+	{
+		return PLAYER_DEAD;
+	}
+	else if (action == "CLEAR")
+	{
+		return PLAYER_VICTORY;
+	}
+}
+
+Text parseTurnOutcome(Text enemyAction, Text playerAction)
+{
+	switch (enemyAction)
+	{
+		case ENEMY_OFFENSIVE_POSTURE:
+			if (playerAction == PLAYER_DEFEND)
+			{
+				return PLAYER_DEFEND_SUCCESS;
+			}
+			else
+			{
+				return GAME_OVER;
+			}
+			break;
+		case ENEMY_DEFENSIVE_POSTURE:
+			if (playerAction == PLAYER_ATTACK)
+			{
+				return PLAYER_ATTACK_FAIL;
+			}
+			else return IDLE_TURN;
+			break;
+		case ENEMY_IDLE_POSTURE:
+			if (playerAction == PLAYER_ATTACK)
+			{
+				return PLAYER_ATTACK_SUCCESS;
+			}
+			else return IDLE_TURN;
+			break;
+		case ENEMY_DEAD:
+			return STAGE_CLEAR;
+	}
 }
 
 char* getText(Text text)

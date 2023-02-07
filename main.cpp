@@ -83,6 +83,15 @@ int main(int argc, char* args[])
 				//In memory text stream
 				std::stringstream HPText;
 				LTexture HP;
+
+				HPText.str("");
+				HPText << "Enemy HP: " << 10;
+				const std::string& HPtmp = HPText.str();
+				const char* HPcstr = HPtmp.c_str();
+				if (!HP.loadFromRenderedText(HPcstr, textColor))
+				{
+					printf("Unable to render hp texture!\n");
+				}
 				/*
 				//テスト用
 				bool textFlag = false;
@@ -110,8 +119,13 @@ int main(int argc, char* args[])
 
 						//next dialogue
 						if (e.type == SDL_KEYDOWN) {
-							if (e.key.keysym.sym == SDLK_e) {
+							if (e.key.keysym.sym == SDLK_SPACE) {
 								nextDial = true;
+							}
+
+							if (e.key.keysym.sym == SDLK_ESCAPE)
+							{
+								quit = true;
 							}
 						}
 
@@ -121,29 +135,49 @@ int main(int argc, char* args[])
 					static int currentTurn = 1;
 					static int currentDial = 1;
 					static bool gameEnd = false;
+					constexpr int MAX_DIAL = 3;
 					if (nextDial == true && !gameEnd )
 					{
 						currentDial++;
-						if (currentDial > 2) { currentDial = 1; currentTurn++; };
-						if (currentTurn > content.size()) { currentTurn = content.size(); currentDial = 2; gameEnd = true; };
+						if (currentDial > MAX_DIAL) { currentDial = 1; currentTurn++; };
+						if (currentTurn > content.size()) { currentTurn = content.size(); currentDial = MAX_DIAL; gameEnd = true; };
 					}
 					
-					//update HP
-					HPText.str("");
-					HPText << "Enemy HP: " << content[(currentTurn - 1)][2];
-					const std::string& HPtmp = HPText.str();
-					const char* HPcstr = HPtmp.c_str();
-					if (!HP.loadFromRenderedText(HPcstr, textColor))
-					{
-						printf("Unable to render hp texture!\n");
-					}
+					
 
 
 					//update enemy action
+					if (currentDial == 1)
+					{
+						//update animation
+
+						//update dialogue
+
+					}
 
 					//update player action
+					if (currentDial == 2)
+					{
+						//update animation
 
-					//update dialogue
+						//update dialogue
+					}
+
+					//turn outcome and hp
+					if (currentDial == 3)
+					{
+						//update HP
+						HPText.str("");
+						HPText << "Enemy HP: " << content[(currentTurn - 1)][2];
+						const std::string& HPtmp = HPText.str();
+						const char* HPcstr = HPtmp.c_str();
+						if (!HP.loadFromRenderedText(HPcstr, textColor))
+						{
+							printf("Unable to render hp texture!\n");
+						}
+
+						//update dialogue
+					}
 
 					//Clear screen
 					SDL_SetRenderDrawColor(gRenderer, 0x00, 0x00, 0x00, 0x00);
