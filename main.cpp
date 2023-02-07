@@ -92,11 +92,10 @@ int main(int argc, char* args[])
 				{
 					printf("Unable to render hp texture!\n");
 				}
-				/*
-				//テスト用
-				bool textFlag = false;
-				static int textFrame = 0;
-				*/
+				
+				//エフェクトの定義
+				Effect effect;
+				effect.loadFromFile("resources/effect/ef.png");
 
 				//While application is running
 				while (!quit)
@@ -144,12 +143,12 @@ int main(int argc, char* args[])
 					}
 					
 					
-					Text enemyAction = parseEnemyAction(content[(currentTurn - 1)][0]);
-					Text playerAction = parsePlayerAction(content[(currentTurn - 1)][1]);
-
+					static Text enemyAction = ENEMY_APPEARED; 
+					static Text playerAction = PLAYER_VICTORY;
 					//update enemy action
 					if (currentDial == 1)
 					{
+						enemyAction = parseEnemyAction(content[(currentTurn - 1)][0]);
 						//update animation
 						if (enemyAction == ENEMY_OFFENSIVE_POSTURE)
 						{
@@ -172,16 +171,19 @@ int main(int argc, char* args[])
 					//update player action
 					if (currentDial == 2)
 					{
-						
+						playerAction = parsePlayerAction(content[(currentTurn - 1)][1]);
 						//update dialogue
 						text.loadText(getText(playerAction), textColor);
 
+
+
 					}
 
+					static Text turnOutcome = IDLE_TURN;
 					//turn outcome
 					if (currentDial == 3)
-					{
-						Text turnOutcome = parseTurnOutcome(enemyAction, playerAction);
+					{ 
+						turnOutcome = parseTurnOutcome(enemyAction, playerAction);
 						//update animation
 						if (turnOutcome == PLAYER_ATTACK_SUCCESS ||
 							turnOutcome == PLAYER_DEFEND_SUCCESS ||
@@ -193,6 +195,7 @@ int main(int argc, char* args[])
 						{
 							pon.setTexture(&(textures[RAKKYO_L]));
 						}
+
 						
 						//update dialogue
 						text.loadText(getText(turnOutcome), textColor);
@@ -215,6 +218,23 @@ int main(int argc, char* args[])
 					//Render objects
 					pon.render(frame/40);
 					HP.render(0, 0);
+
+
+					static int effect_frame = 0;
+					if (playerAction == PLAYER_ATTACK)
+					{
+						if (effect_frame < 4 * 120)
+						{
+							effect_frame++;
+							SDL_Rect effectClip = { (effect.getWidth() / 5) * (effect_frame / 10), 0, effect.getWidth() / 5, effect.getHeight() };
+							effect.render(SCREEN_WIDTH / 2 - effect.getWidth() / 3, 0, &effectClip);
+						}
+					}
+					else {
+						effect_frame = 0;
+					}
+
+
 					
 					//テスト用
 					text.renderTextbox();
@@ -239,7 +259,7 @@ int main(int argc, char* args[])
 					++frame;
 
 					//Cycle animation
-					if (frame / 40 >= 3)
+					if (frame / 40 >= 4)
 					{
 						frame = 0;
 					}
