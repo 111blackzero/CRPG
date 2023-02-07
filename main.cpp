@@ -17,7 +17,7 @@ int main(int argc, char* args[])
 	system("compile.bat");
 	std::vector<std::vector<std::string>> content = loadCSV("./tcc/output.txt");
 	dumpCSV(content);
-	std::cout << content[0][0]<<"\n";
+	//std::cout << content[0][0]<<"\n";
 	//Our custom window
 	LWindow gWindow;
 
@@ -80,7 +80,9 @@ int main(int argc, char* args[])
 				//ゲーム内のテキスト
 				LText text;
 				text.loadText(getText(ENEMY_APPEARED), textColor);
-				
+				//In memory text stream
+				std::stringstream HPText;
+				LTexture HP;
 				/*
 				//テスト用
 				bool textFlag = false;
@@ -91,6 +93,7 @@ int main(int argc, char* args[])
 				while (!quit)
 				{
 					static int frame = 0;
+					bool nextDial = false;
 
 					//Handle events on queue
 					while (SDL_PollEvent(&e) != 0)
@@ -103,16 +106,44 @@ int main(int argc, char* args[])
 
 						//Handle window events
 						gWindow.handleEvent(e);
-						
-						/*
-						//テスト用
+
+
+						//next dialogue
 						if (e.type == SDL_KEYDOWN) {
 							if (e.key.keysym.sym == SDLK_e) {
-								textFlag = true;
+								nextDial = true;
 							}
 						}
-						*/
+
 					}
+
+					//update game logic
+					static int currentTurn = 1;
+					static int currentDial = 1;
+					static bool gameEnd = false;
+					if (nextDial == true && !gameEnd )
+					{
+						currentDial++;
+						if (currentDial > 2) { currentDial = 1; currentTurn++; };
+						if (currentTurn > content.size()) { currentTurn = content.size(); currentDial = 2; gameEnd = true; };
+					}
+					
+					//update HP
+					HPText.str("");
+					HPText << "Enemy HP: " << content[(currentTurn - 1)][2];
+					const std::string& HPtmp = HPText.str();
+					const char* HPcstr = HPtmp.c_str();
+					if (!HP.loadFromRenderedText(HPcstr, textColor))
+					{
+						printf("Unable to render hp texture!\n");
+					}
+
+
+					//update enemy action
+
+					//update player action
+
+					//update dialogue
 
 					//Clear screen
 					SDL_SetRenderDrawColor(gRenderer, 0x00, 0x00, 0x00, 0x00);
@@ -120,7 +151,7 @@ int main(int argc, char* args[])
 
 					//Render objects
 					pon.render(frame/40);
-
+					HP.render(0, 0);
 					
 					//テスト用
 					text.renderTextbox();

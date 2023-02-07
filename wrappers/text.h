@@ -15,7 +15,7 @@ public:
 	~LText();
 
 	//Creates image from font string
-	bool loadText(char* text, SDL_Color textcolor);
+	bool loadText(const char* text, SDL_Color textcolor);
 
 	//deallocates structure
 	void free();

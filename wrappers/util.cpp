@@ -266,6 +266,12 @@ bool LoadTextures(std::vector<LTexture>* textures)
 			printf("Failed to load texture image %d!\n", texture);
 			success = false;
 		}
+
+		if (texture >= RAKKYO_L) 
+		{
+			(*textures)[texture].setHeight(PON_WIDTH);
+			(*textures)[texture].setWidth(PON_WIDTH);
+		}
 	}
 
 	return success;
