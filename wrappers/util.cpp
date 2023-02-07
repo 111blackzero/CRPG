@@ -323,10 +323,6 @@ bool loadSounds(std::vector<LSounds>* sounds)
 			printf("Failed to load music ,id :%d!\n", sound);
 			success = false;
 		}
-		else
-		{
-			std::cout << sound << "\n";
-		}
 	}
 
 	//load chunk
@@ -337,10 +333,6 @@ bool loadSounds(std::vector<LSounds>* sounds)
 		{
 			printf("Failed to load sound ,id :%d!\n", sound);
 			success = false;
-		}
-		else
-		{
-			std::cout << sound << "\n";
 		}
 	}
 

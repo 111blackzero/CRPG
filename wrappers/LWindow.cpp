@@ -29,7 +29,7 @@ bool LWindow::init()
 
 SDL_Renderer* LWindow::createRenderer()
 {
-    return SDL_CreateRenderer(mWindow, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+    return SDL_CreateRenderer(mWindow, -1, SDL_RENDERER_ACCELERATED);
 }
 
 void LWindow::handleEvent(SDL_Event& e)
