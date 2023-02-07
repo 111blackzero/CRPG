@@ -658,7 +658,7 @@ char* getText(Text text)
 		return u8"ポン　は　なにも　していない";
 
 	case PLAYER_ATTACK:
-		return u8"あなた　は　こうげき の しせい を とっている";
+		return u8"あなた　の　こうげき！";
 
 	case PLAYER_DEFEND:
 		return u8"あなた　は　ぼうぎょ の しせい を とっている";

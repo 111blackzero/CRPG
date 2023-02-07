@@ -18,7 +18,7 @@ add_executable(main main.cpp "main.h" "global.h"
                 "wrappers/LWindow.h"        "wrappers/LWindow.cpp" 
                 "wrappers/pon.h"            "wrappers/pon.cpp"  
                 "wrappers/text.h"           "wrappers/text.cpp" 
-                "wrappers/ResultParser.h"   "wrappers/ResultParser.cpp")
+                "wrappers/ResultParser.h"   "wrappers/ResultParser.cpp" "wrappers/effect.h" "wrappers/effect.cpp")
 
 target_link_libraries(main PRIVATE 
     $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
