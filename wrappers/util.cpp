@@ -251,13 +251,13 @@ std::string getTexturePath(Textures texture)
 			return "resources/pon/atk_r.png";
 
 		case DAMAGED_L:
-			return "resources/pon/atk_l.png";
+			return "resources/pon/dmg_l.png";
 
 		case DAMAGED_M:
-			return "resources/pon/atk_m.png";
+			return "resources/pon/dmg_m.png";
 
 		case DAMAGED_R:
-			return "resources/pon/atk_r.png";
+			return "resources/pon/dmg_r.png";
 
 		default:
 			std::cout << "FAIL";

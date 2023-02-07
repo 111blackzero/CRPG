@@ -144,21 +144,60 @@ int main(int argc, char* args[])
 					}
 					
 					
-
+					Text enemyAction = parseEnemyAction(content[(currentTurn - 1)][0]);
+					Text playerAction = parsePlayerAction(content[(currentTurn - 1)][1]);
 
 					//update enemy action
 					if (currentDial == 1)
 					{
 						//update animation
+						if (enemyAction == ENEMY_OFFENSIVE_POSTURE)
+						{
+							pon.setTexture(&(textures[ATTACK_L]));
+						}
+						else if (enemyAction == ENEMY_DEAD)
+						{
+							pon.setTexture(&(textures[DAMAGED_L]));
+						}
+						else 
+						{
+							pon.setTexture(&(textures[RAKKYO_L]));
+						}
 
 						//update dialogue
+						text.loadText( getText( enemyAction) , textColor);
 
 					}
 
 					//update player action
 					if (currentDial == 2)
 					{
-						//update HP
+						
+						//update dialogue
+						text.loadText(getText(playerAction), textColor);
+
+					}
+
+					//turn outcome
+					if (currentDial == 3)
+					{
+						Text turnOutcome = parseTurnOutcome(enemyAction, playerAction);
+						//update animation
+						if (turnOutcome == PLAYER_ATTACK_SUCCESS ||
+							turnOutcome == PLAYER_DEFEND_SUCCESS ||
+							turnOutcome == STAGE_CLEAR)
+						{
+							pon.setTexture(&(textures[DAMAGED_L]));
+						}
+						else
+						{
+							pon.setTexture(&(textures[RAKKYO_L]));
+						}
+						
+						//update dialogue
+						text.loadText(getText(turnOutcome), textColor);
+
+						// update HP
 						HPText.str("");
 						HPText << "Enemy HP: " << content[(currentTurn - 1)][2];
 						const std::string& HPtmp = HPText.str();
@@ -167,17 +206,6 @@ int main(int argc, char* args[])
 						{
 							printf("Unable to render hp texture!\n");
 						}
-
-						//update animation
-
-						//update dialogue
-
-					}
-
-					//turn outcome
-					if (currentDial == 3)
-					{
-						//update dialogue
 					}
 
 					//Clear screen

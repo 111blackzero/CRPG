@@ -20,7 +20,7 @@ bool LText::loadText(const char* text, SDL_Color textColor)
     free();
 
     //Render text surface
-    SDL_Surface* textSurface = TTF_RenderUTF8_Solid(gFont, text, textColor);
+    SDL_Surface* textSurface = TTF_RenderUTF8_Solid_Wrapped(gFont, text, textColor,fontSize*8);
     if (textSurface == NULL)
     {
         printf("Unable to render text surface! SDL_ttf Error: %s\n", TTF_GetError());
