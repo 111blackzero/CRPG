@@ -12,7 +12,7 @@ add_executable(main main.cpp "main.h"
                 "wrappers/util.cpp" "wrappers/util.h" "global.h" 
                 "wrappers/texture.cpp" "wrappers/texture.h" 
                 "RenderWindow.cpp" "RenderWindow.h"
-                "wrappers/LButton.h" "wrappers/LButton.cpp" "wrappers/sounds.cpp" "wrappers/sounds.h" "wrappers/timer.cpp" "wrappers/timer.h" "wrappers/LWindow.h" "wrappers/LWindow.cpp" "wrappers/pon.h" "wrappers/pon.cpp"  "wrappers/text.cpp")
+                "wrappers/LButton.h" "wrappers/LButton.cpp" "wrappers/sounds.cpp" "wrappers/sounds.h" "wrappers/timer.cpp" "wrappers/timer.h" "wrappers/LWindow.h" "wrappers/LWindow.cpp" "wrappers/pon.cpp" "wrappers/text.cpp" "wrappers/effect.cpp")
 
 target_link_libraries(main PRIVATE 
     $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>

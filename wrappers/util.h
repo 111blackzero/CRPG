@@ -48,4 +48,4 @@ void closeTTF(LTexture* texture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
 
 char* getFontPath();
 
-char* getText(Text text);
+char* getText(Actions action);

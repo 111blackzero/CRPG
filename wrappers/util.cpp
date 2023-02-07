@@ -184,62 +184,41 @@ std::string getTexturePath(Textures texture)
 {
 	switch (texture)
 	{
-		case FOO:
-			return "resources/10/foo.png";
-
-		case DOTS:
-			return "resources/11/dots.png";
-
-		case FADEIN:
-			return "resources/13/fadein.png";
-
-		case FADEOUT:
-			return "resources/13/fadeout.png";
-
-		case ANIMATION14:
-			return "resources/14/foo.png";
-
-		case ARROW:
-			return "resources/15/arrow.png";
-
-		case BUTTON17:
-			return "resources/17/button.png";
-
-		case PRESS18:
-			return "resources/18/press.png";
-
-		case DOWN18:
-			return "resources/18/down.png"; 
-
-		case LEFT18:
-			return "resources/18/left.png"; 
-
-		case RIGHT18:
-			return "resources/18/right.png"; 
-
-		case UP18:
-			return "resources/18/up.png"; 
-
-		case BACKGROUND:
-			return "resources/10/background.png";
-
-		case PROMPT21:
-			return "resources/21/prompt.png";
-
-		case DOT26:
-			return "resources/26/dot.bmp";
-
-		case WINDOW35:
-			return "resources/35/window.png";
-
-		case RAKKYO_L:
+		case PON_L:
 			return "resources/pon/rakkyo_l.png";
 
-		case RAKKYO_M:
+		case PON_M:
 			return "resources/pon/rakkyo_m.png";
 
-		case RAKKYO_R:
+		case PON_R:
 			return "resources/pon/rakkyo_r.png";
+
+		case ATK_L:
+			return "resources/pon/atk_l.png";
+
+		case ATK_M:
+			return "resources/pon/atk_m.png";
+
+		case ATK_R:
+			return "resources/pon/atk_r.png";
+
+		case DMG_L:
+			return "resources/pon/dmg_m.png";
+
+		case DMG_M:
+			return "resources/pon/dmg_m.png";
+
+		case DMG_R:
+			return "resources/pon/dmg_m.png";
+
+		case COUNTER_L:
+			return "resources/pon/counter_m.png";
+
+		case COUNTER_M:
+			return "resources/pon/counter_m.png";
+
+		case COUNTER_R:
+			return "resources/pon/counter_m.png";
 
 		default:
 			std::cout << "FAIL";
@@ -253,12 +232,12 @@ bool LoadTextures(std::vector<LTexture>* textures)
 	//Loading success flag
 	bool success = true;
 
-	for(int i = 0; i < Textures_MAX + 1 ; i++)
+	for(int i = 0; i < Textures_MAX; i++)
 	{
 		textures->push_back(LTexture());
 	}
 
-	for (int texture = 0; texture < textures->size(); texture++)
+	for (int texture = 0; texture < Textures_MAX; texture++)
 	{
 		//Load Foo' texture
 		if (!((*textures)[texture].loadFromFile(getTexturePath(static_cast<Textures>(texture)))))
@@ -487,6 +466,7 @@ void closeTextures(std::vector<LTexture>* textures, SDL_Renderer*& gRenderer, SD
 
 
 #if defined(SDL_TTF_MAJOR_VERSION)
+/*
 bool loadMediaTTF(LTexture* texture)
 {
 	//Loading success flag
@@ -512,7 +492,7 @@ bool loadMediaTTF(LTexture* texture)
 
 	return success;
 }
-
+*/
 
 
 void closeTTF(LTexture* texture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
@@ -541,17 +521,33 @@ char* getFontPath()
 	return "resources/font/k8x12.ttf";
 }
 
-char* getText(Text text)
+char* getText(Actions action)
 {
-	switch (text)
+	switch (action)
 	{
 	case ENEMY_APPEARED:
-		return u8"てき　が　あらわれた！";
-
-	case ENEMY_OFFENSIVE_POSTURE:
-		return u8"てき　は　こうげき の しせい を とっている！";
+		return u8"てきが　あらわれた！";
+	case ENEMY_ATK:
+		return u8"てきの　こうげき！";
+	case ENEMY_COUNTER_POSTURE:
+		return u8"てきはカウンターのしせいだ";
+	case ENEMY_COUNTER:
+		return u8"てきのカウンター！";
+	case ENEMY_IDLE:
+		return u8"てきはつかれているようだ";
+	case PLAYER_ATK:
+		return u8"あなたの　こうげき！";
+	case PLAYER_DEFENSE:
+		return u8"あなたは　みを　まもった！";
+	case PLAYER_ACCUMULATE_STRENGTH:
+		return u8"あなたは　ちからを　ためた！";
+	case WIN:
+		return u8"てきを　たおした！";
+	case GAME_OVER:
+		return "GAME OVER";
 	default:
-		return "error";
+		std::cout << "FAIL";
+		return "FAILURE!!";
 	}
 }
 #endif

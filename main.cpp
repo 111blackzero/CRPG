@@ -10,6 +10,47 @@ SDL_Renderer* gRenderer = NULL;
 LTexture gPromptTextTexture;
 TTF_Font* gFont = NULL;
 
+Enemy enemy;
+
+void selectTexture(Actions action)
+{
+	switch (action)
+	{
+	case ENEMY_APPEARED:
+		enemy = IDLE;
+		return;
+	case ENEMY_ATK:
+		enemy = ATK;
+		return;
+	case ENEMY_COUNTER_POSTURE:
+		enemy = COUNTER;
+		return;
+	case ENEMY_COUNTER:
+		enemy = COUNTER;
+		return;
+	case ENEMY_IDLE:
+		enemy = IDLE;
+		return;
+	case PLAYER_ATK:
+		enemy = DMG;
+		return;
+	case PLAYER_DEFENSE:
+	case WIN:
+		enemy = DMG;
+		return;
+	default:
+		return;
+	}
+}
+
+void display(Actions action, Pon pon[], LText text[], int frame)
+{
+	frame /= 5;
+	selectTexture(action);
+	text[action].renderTextbox();
+	text[action].renderText(frame);
+	pon[enemy].render(frame / 12 % 4);
+}
 
 int main(int argc, char* args[])
 {
@@ -42,7 +83,7 @@ int main(int argc, char* args[])
 		{
 			printf("Failed to load textures!\n");
 		}
-		else if (!loadSounds(&sounds))
+		if (!loadSounds(&sounds))
 		{
 			printf("Failed to load sounds!\n");
 		}
@@ -68,24 +109,29 @@ int main(int argc, char* args[])
 				//Event handler
 				SDL_Event e;
 
-				//The dot that will be moving around on the screen
-				Pon pon;
-				pon.setTexture(&(textures[RAKKYO_L]));
-
-				//ゲーム内のテキスト
-				LText text;
-				text.loadText(getText(ENEMY_APPEARED), textColor);
-				
-				/*
-				//テスト用
-				bool textFlag = false;
-				static int textFrame = 0;
-				*/
-
+				//敵の定義
+				Pon pon[Enemy_MAX];
+				pon[0].setTexture(&(textures[PON_L]));
+				pon[1].setTexture(&(textures[ATK_L]));
+pon[2].setTexture(&(textures[COUNTER_L]));
+				pon[3].setTexture(&(textures[DMG_L]));
+				//エフェクトの定義
+				Effect effect;
+				effect.loadFromFile("resources/effects/ef.png");
+				//テキスト読み込み
+				LText text[Actions_MAX];
+				for (int i = 0; i < Actions_MAX; i++)
+				{
+					text[i].loadText(getText(static_cast<Actions>(i)), textColor);
+				}
+				//アンまかせた この配列にいれてくれ
+				Actions action[] = {ENEMY_APPEARED, ENEMY_ATK, PLAYER_DEFENSE, ENEMY_IDLE, PLAYER_ATK, ENEMY_COUNTER_POSTURE, PLAYER_ACCUMULATE_STRENGTH, ENEMY_IDLE, PLAYER_ATK, WIN};
+				int turn = 0;
 				//While application is running
 				while (!quit)
 				{
 					static int frame = 0;
+					static int effect_frame = 0;
 
 					//Handle events on queue
 					while (SDL_PollEvent(&e) != 0)
@@ -98,15 +144,6 @@ int main(int argc, char* args[])
 
 						//Handle window events
 						gWindow.handleEvent(e);
-						
-						/*
-						//テスト用
-						if (e.type == SDL_KEYDOWN) {
-							if (e.key.keysym.sym == SDLK_e) {
-								textFlag = true;
-							}
-						}
-						*/
 					}
 
 					//Clear screen
@@ -114,39 +151,31 @@ int main(int argc, char* args[])
 					SDL_RenderClear(gRenderer);
 
 					//Render objects
-					pon.render(frame/40);
-
-					
-					//テスト用
-					text.renderTextbox();
-					static bool textFlag = true;
-					static int textFrame = 0;
-					text.renderText(textFrame / 6);
-
-					if (textFlag) {
-						textFrame++;
-						if (textFrame/6 * fontSize > text.getWidth())
+					display(action[turn], pon, text, frame);
+					if (action[turn] == PLAYER_ATK)
+					{
+						if (effect_frame < 4 * 120)
 						{
-							textFrame = text.getWidth();
-							textFlag = false;
+							effect_frame++;
+							SDL_Rect clip = { (effect.getWidth() / 5) * (effect_frame / 10), 0, effect.getWidth() / 5, effect.getHeight() };
+							effect.render(SCREEN_WIDTH / 2 - effect.getWidth() / 3, 0, &clip);
 						}
+					} else {
+						effect_frame = 0;
 					}
-					
 
 					//Update screen
 					SDL_RenderPresent(gRenderer);
 
 					//Go to next frame
 					++frame;
-
-					//Cycle animation
-					if (frame / 40 >= 3)
+					if (frame > 150)
 					{
+						++turn;
 						frame = 0;
 					}
 				}
 			}
-
 		}
 	}
 	//Free resources and close SDL
@@ -156,9 +185,8 @@ int main(int argc, char* args[])
 	freeSounds(&sounds);
 	Mix_Quit();
 	TTF_Quit();
-
 	//quit window
-	closeTextures(&textures,gRenderer, gWindow);
+	closeTextures(&textures, gRenderer, gWindow);
 
 	return 0;
 }

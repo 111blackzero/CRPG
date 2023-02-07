@@ -33,35 +33,44 @@ enum KeyPressSurfaces
 
 enum Textures
 {
-	FOO,
-	DOTS,
-	FADEIN,
-	FADEOUT,
-	ANIMATION14,
-	ARROW,
-	BUTTON17,
-	PRESS18,
-	DOWN18,
-	LEFT18,
-	RIGHT18,
-	UP18,
-	PROMPT21,
-	DOT26,
-	WINDOW35,
-
-	RAKKYO_L,
-	RAKKYO_M,
-	RAKKYO_R,
-	BACKGROUND,
-	Textures_MAX=BACKGROUND
+	PON_L,
+	PON_M,
+	PON_R,
+	ATK_L,
+	ATK_M,
+	ATK_R,
+	COUNTER_L,
+	COUNTER_M,
+	COUNTER_R,
+	DMG_L,
+	DMG_M,
+	DMG_R,
+	Textures_MAX,
 };
 
-//ゲーム内のテキスト用
-enum Text
+enum Enemy
+{
+	IDLE,
+	ATK,
+	COUNTER,
+	DMG,
+	Enemy_MAX,
+};
+
+//敵、自分の動き
+enum Actions
 {
 	ENEMY_APPEARED,
-	ENEMY_OFFENSIVE_POSTURE,
-	TEXT_LENGTH,
+	ENEMY_ATK,
+	ENEMY_COUNTER_POSTURE,
+	ENEMY_COUNTER,
+	ENEMY_IDLE,
+	PLAYER_ATK,
+	PLAYER_DEFENSE,
+	PLAYER_ACCUMULATE_STRENGTH,
+	WIN,
+	GAME_OVER,
+	Actions_MAX,
 };
 
 extern SDL_Renderer* gRenderer;

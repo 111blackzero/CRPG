@@ -19,11 +19,6 @@ class LTexture
 		//loads from specific path
 		bool loadFromFile(std::string path);
 
-		#if defined(SDL_TTF_MAJOR_VERSION)
-		//Creates image from font string
-		bool loadFromRenderedText(std::string textureText, SDL_Color textColor);
-		#endif
-
 		//deallocates structure
 		void free();
 

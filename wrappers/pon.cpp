@@ -1,10 +1,11 @@
 #include "pon.h"
 
-void Pon::setTexture(LTexture* dotTexture)
+void Pon::setTexture(LTexture* texture)
 {
-    gPonTexture[0] = dotTexture;
-    gPonTexture[1] = dotTexture + 1;
-    gPonTexture[2] = dotTexture + 2;
+    gPonTexture[0] = texture;
+    gPonTexture[1] = texture + 1;
+    gPonTexture[2] = texture + 2;
+    gPonTexture[3] = gPonTexture[1];
 }
 
 void Pon::render(int frame)

@@ -14,5 +14,5 @@ class Pon
         void render(int frame);
 
     private:
-        LTexture* gPonTexture[3];
+        LTexture* gPonTexture[4];
  };
