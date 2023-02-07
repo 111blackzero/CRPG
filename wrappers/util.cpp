@@ -643,10 +643,50 @@ char* getText(Text text)
 	switch (text)
 	{
 	case ENEMY_APPEARED:
-		return u8"てき　が　あらわれた！";
+		return u8"ポン　が　あらわれた！";
 
 	case ENEMY_OFFENSIVE_POSTURE:
-		return u8"てき　は　こうげき の しせい を とっている！";
+		return u8"ポン　は　こうげき の しせい を とっている！";
+
+	case ENEMY_IDLE_POSTURE:
+		return u8"ポン　は　なにも　していない";
+	
+	case ENEMY_DEFENSIVE_POSTURE:
+		return u8"ポン　は　ぼうぎょ の しせい を とっている";
+
+	case ENEMY_DEAD:
+		return u8"ポン　は　なにも　していない";
+
+	case PLAYER_ATTACK:
+		return u8"あなた　は　こうげき の しせい を とっている";
+
+	case PLAYER_DEFEND:
+		return u8"あなた　は　ぼうぎょ の しせい を とっている";
+
+	case PLAYER_DEAD:
+		return u8"あなたは　ポン　に　たおされた...";
+
+	case PLAYER_VICTORY:
+		return u8"あなた　は　ポン　を　たおした！";
+
+	case PLAYER_ATTACK_SUCCESS:
+		return u8"ポン　は　ダメージ　を　うけった";
+
+	case PLAYER_DEFEND_SUCCESS:
+		return u8"あなた　は　こうげき　から　み　を　まもった";
+
+	case PLAYER_ATTACK_FAIL:
+		return u8"ポン　は　こうげき　から　み　を　まもった";
+
+	case IDLE_TURN:
+		return u8"なにもおこらなかった...";
+
+	case GAME_OVER:
+		return u8"ゲームオーバ！\nEscキーを押して終了";
+
+	case STAGE_CLEAR:
+		return u8"ステージクリア！\nEscキーを押して終了";
+
 	default:
 		return "error";
 	}

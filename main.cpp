@@ -158,14 +158,6 @@ int main(int argc, char* args[])
 					//update player action
 					if (currentDial == 2)
 					{
-						//update animation
-
-						//update dialogue
-					}
-
-					//turn outcome and hp
-					if (currentDial == 3)
-					{
 						//update HP
 						HPText.str("");
 						HPText << "Enemy HP: " << content[(currentTurn - 1)][2];
@@ -176,6 +168,15 @@ int main(int argc, char* args[])
 							printf("Unable to render hp texture!\n");
 						}
 
+						//update animation
+
+						//update dialogue
+
+					}
+
+					//turn outcome
+					if (currentDial == 3)
+					{
 						//update dialogue
 					}
 
