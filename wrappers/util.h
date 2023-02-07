@@ -49,3 +49,9 @@ void closeTTF(LTexture* texture, SDL_Renderer*& gRenderer, SDL_Window*& gWindow)
 char* getFontPath();
 
 char* getText(Text text);
+
+Text parseEnemyAction(std::string action);
+
+Text parsePlayerAction(std::string action);
+
+Text parseTurnOutcome(Text enemyAction, Text playerAction);

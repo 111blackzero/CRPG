@@ -14,13 +14,13 @@ LText::~LText()
     free();
 }
 
-bool LText::loadText(char* text, SDL_Color textColor)
+bool LText::loadText(const char* text, SDL_Color textColor)
 {
     //Get rid of preexisting texture
     free();
 
     //Render text surface
-    SDL_Surface* textSurface = TTF_RenderUTF8_Solid(gFont, text, textColor);
+    SDL_Surface* textSurface = TTF_RenderUTF8_Solid_Wrapped(gFont, text, textColor,fontSize*8);
     if (textSurface == NULL)
     {
         printf("Unable to render text surface! SDL_ttf Error: %s\n", TTF_GetError());
@@ -71,7 +71,7 @@ void LText::renderText(int frame)
     clip.h = getHeight();
 
     //Set rendering space and render to screen
-    SDL_Rect renderQuad = { insideTextbox.x * 2, insideTextbox.y + (insideTextbox.h - fontSize) / 2, clip.w, clip.h };
+    SDL_Rect renderQuad = { insideTextbox.x * 2 , insideTextbox.y + (insideTextbox.h - fontSize) / 2 , clip.w, clip.h };
 
     //Render to screen
     SDL_RenderCopy(gRenderer, mText, &clip, &renderQuad);

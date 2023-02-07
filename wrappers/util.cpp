@@ -241,6 +241,24 @@ std::string getTexturePath(Textures texture)
 		case RAKKYO_R:
 			return "resources/pon/rakkyo_r.png";
 
+		case ATTACK_L:
+			return "resources/pon/atk_l.png";
+
+		case ATTACK_M:
+			return "resources/pon/atk_m.png";
+
+		case ATTACK_R:
+			return "resources/pon/atk_r.png";
+
+		case DAMAGED_L:
+			return "resources/pon/dmg_l.png";
+
+		case DAMAGED_M:
+			return "resources/pon/dmg_m.png";
+
+		case DAMAGED_R:
+			return "resources/pon/dmg_r.png";
+
 		default:
 			std::cout << "FAIL";
 			return "FAILURE!!";
@@ -265,6 +283,12 @@ bool LoadTextures(std::vector<LTexture>* textures)
 		{
 			printf("Failed to load texture image %d!\n", texture);
 			success = false;
+		}
+
+		if (texture >= RAKKYO_L) 
+		{
+			(*textures)[texture].setHeight(PON_WIDTH);
+			(*textures)[texture].setWidth(PON_WIDTH);
 		}
 	}
 
@@ -541,15 +565,128 @@ char* getFontPath()
 	return "resources/font/k8x12.ttf";
 }
 
+Text parseEnemyAction(std::string action)
+{
+	if (action == "ATTACK")
+	{
+		return ENEMY_OFFENSIVE_POSTURE;
+	}
+	else if (action == "IDLE")
+	{
+		return ENEMY_IDLE_POSTURE;
+	}
+	else if (action == "DEFEND")
+	{
+		return ENEMY_DEFENSIVE_POSTURE;
+	}
+	else if (action == "DEAD")
+	{
+		return ENEMY_DEAD;
+	}
+}
+
+Text parsePlayerAction(std::string action)
+{
+	if (action == "ATTACKED")
+	{
+		return PLAYER_ATTACK;
+	}
+	else if (action == "DEFENDED")
+	{
+		return PLAYER_DEFEND;
+	}
+	else if (action == "DEAD")
+	{
+		return PLAYER_DEAD;
+	}
+	else if (action == "CLEAR")
+	{
+		return PLAYER_VICTORY;
+	}
+}
+
+Text parseTurnOutcome(Text enemyAction, Text playerAction)
+{
+	switch (enemyAction)
+	{
+		case ENEMY_OFFENSIVE_POSTURE:
+			if (playerAction == PLAYER_DEFEND)
+			{
+				return PLAYER_DEFEND_SUCCESS;
+			}
+			else
+			{
+				return GAME_OVER;
+			}
+			break;
+		case ENEMY_DEFENSIVE_POSTURE:
+			if (playerAction == PLAYER_ATTACK)
+			{
+				return PLAYER_ATTACK_FAIL;
+			}
+			else return IDLE_TURN;
+			break;
+		case ENEMY_IDLE_POSTURE:
+			if (playerAction == PLAYER_ATTACK)
+			{
+				return PLAYER_ATTACK_SUCCESS;
+			}
+			else return IDLE_TURN;
+			break;
+		case ENEMY_DEAD:
+			return STAGE_CLEAR;
+	}
+}
+
 char* getText(Text text)
 {
 	switch (text)
 	{
 	case ENEMY_APPEARED:
-		return u8"てき　が　あらわれた！";
+		return u8"ポン　が　あらわれた！";
 
 	case ENEMY_OFFENSIVE_POSTURE:
-		return u8"てき　は　こうげき の しせい を とっている！";
+		return u8"ポン　は　こうげき の しせい を とっている！";
+
+	case ENEMY_IDLE_POSTURE:
+		return u8"ポン　は　なにも　していない";
+	
+	case ENEMY_DEFENSIVE_POSTURE:
+		return u8"ポン　は　ぼうぎょ の しせい を とっている";
+
+	case ENEMY_DEAD:
+		return u8"ポン　は　なにも　していない";
+
+	case PLAYER_ATTACK:
+		return u8"あなた　は　こうげき の しせい を とっている";
+
+	case PLAYER_DEFEND:
+		return u8"あなた　は　ぼうぎょ の しせい を とっている";
+
+	case PLAYER_DEAD:
+		return u8"あなたは　ポン　に　たおされた...";
+
+	case PLAYER_VICTORY:
+		return u8"あなた　は　ポン　を　たおした！";
+
+	case PLAYER_ATTACK_SUCCESS:
+		return u8"ポン　は　ダメージ　を　うけった";
+
+	case PLAYER_DEFEND_SUCCESS:
+		return u8"あなた　は　こうげき　から　み　を　まもった";
+
+	case PLAYER_ATTACK_FAIL:
+		return u8"ポン　は　こうげき　から　み　を　まもった";
+
+	case IDLE_TURN:
+		return u8"なにもおこらなかった...";
+
+	case GAME_OVER:
+		return u8"ゲームオーバ！\nEscキーを押して終了";
+
+	case STAGE_CLEAR:
+		return u8"ステージクリア！\nEscキーを押して終了";
+
 	default:
 		return "error";
 	}
