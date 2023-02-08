@@ -71,7 +71,7 @@ void LText::renderText(int frame)
     clip.h = getHeight();
 
     //Set rendering space and render to screen
-    SDL_Rect renderQuad = { insideTextbox.x * 2 , insideTextbox.y + (insideTextbox.h - fontSize) / 2 , clip.w, clip.h };
+    SDL_Rect renderQuad = { insideTextbox.x * 2 , insideTextbox.y + (insideTextbox.h - getHeight()) / 2 , clip.w, clip.h };
 
     //Render to screen
     SDL_RenderCopy(gRenderer, mText, &clip, &renderQuad);

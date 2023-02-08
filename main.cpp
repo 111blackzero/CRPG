@@ -72,7 +72,7 @@ int main(int argc, char* args[])
 				//The dot that will be moving around on the screen
 				Pon pon;
 				pon.setTexture(&(textures[RAKKYO_L]));
-
+				//sounds[LSounds::HIGH21].playChunk();
 				//ゲーム内のテキスト
 				LText text;
 				text.loadText(getText(ENEMY_APPEARED), textColor);
@@ -158,7 +158,7 @@ int main(int argc, char* args[])
 						currentDial++;
 						textFrame = 0;
 						if (currentDial > MAX_DIAL) { currentDial = 1; currentTurn++; };
-						if (currentTurn > content.size()) { currentTurn = content.size(); currentDial = MAX_DIAL; gameEnd = true; };
+						if (currentTurn > content.size()) { currentTurn = content.size(); currentDial = MAX_DIAL; gameEnd = true; textFrame = text.getWidth(); };
 						nextDial = false;
 						if (currentDial == 3) { flashEnd = false; }
 						
