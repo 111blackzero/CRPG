@@ -81,7 +81,7 @@ int main(int argc, char* args[])
 				LTexture HP;
 
 				HPText.str("");
-				HPText << "Enemy HP: " << 10;
+				HPText << "Enemy HP: " << 5;
 				const std::string& HPtmp = HPText.str();
 				const char* HPcstr = HPtmp.c_str();
 				if (!HP.loadFromRenderedText(HPcstr, textColor))
@@ -180,7 +180,11 @@ int main(int argc, char* args[])
 						{
 							pon.setTexture(&(textures[DAMAGED_L]));
 						}
-						else 
+						else if(enemyAction == ENEMY_DEFENSIVE_POSTURE)
+						{
+							pon.setTexture(&(textures[DEFEND_L]));
+						}
+						else
 						{
 							pon.setTexture(&(textures[RAKKYO_L]));
 						}

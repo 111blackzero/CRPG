@@ -259,6 +259,15 @@ std::string getTexturePath(Textures texture)
 		case DAMAGED_R:
 			return "resources/pon/dmg_r.png";
 
+		case DEFEND_L:
+			return "resources/pon/defend_l.png";
+
+		case DEFEND_M:
+			return "resources/pon/defend_m.png";
+
+		case DEFEND_R:
+			return "resources/pon/defend_r.png";
+
 		default:
 			std::cout << "FAIL";
 			return "FAILURE!!";
@@ -587,9 +596,17 @@ Text parsePlayerAction(std::string action)
 	{
 		return PLAYER_DEFEND;
 	}
+	else if (action == "IDLE")
+	{
+		return PLAYER_IDLE;
+	}
 	else if (action == "DEAD")
 	{
 		return PLAYER_DEAD;
+	}
+	else if (action == "COUNTER_DEAD")
+	{
+		return PLAYER_COUNTER_DEAD;
 	}
 	else if (action == "CLEAR")
 	{
@@ -612,9 +629,10 @@ Text parseTurnOutcome(Text enemyAction, Text playerAction)
 			}
 			break;
 		case ENEMY_DEFENSIVE_POSTURE:
-			if (playerAction == PLAYER_ATTACK)
+			if (playerAction == PLAYER_COUNTER_DEAD)
 			{
-				return PLAYER_ATTACK_FAIL;
+				return GAME_OVER;
+				break;
 			}
 			else return IDLE_TURN;
 			break;
@@ -635,28 +653,36 @@ char* getText(Text text)
 	switch (text)
 	{
 	case ENEMY_APPEARED:
-		return u8"ポン　が　あらわれた！";
+		return u8"ポン が あらわれた！";
 
 	case ENEMY_OFFENSIVE_POSTURE:
-		return u8"ポン　は　こうげき の しせい を とっている！";
+		return u8"ポン は こうげき の しせい を とっている！";
 
 	case ENEMY_IDLE_POSTURE:
-		return u8"ポン　は　なにも　していない";
+		return u8"ポン は つかれた ようだ";
 	
 	case ENEMY_DEFENSIVE_POSTURE:
-		return u8"ポン　は　ぼうぎょ の しせい を とっている";
+		return u8"ポン は ぼうぎょ の かまえ を とっている";
 
 	case ENEMY_DEAD:
-		return u8"ポン　は　なにも　していない";
+		return u8"ポン を たおした！";
+
+
 
 	case PLAYER_ATTACK:
 		return u8"あなた　の　こうげき！";
 
 	case PLAYER_DEFEND:
-		return u8"あなた　は　ぼうぎょ の しせい を とっている";
+		return u8"あなた は ぼうぎょ の かまえ を とっている";
+
+	case PLAYER_IDLE:
+		return u8"あなた は なにも しなかった...";
 
 	case PLAYER_DEAD:
-		return u8"あなたは　ポン　に　たおされた...";
+		return u8"あなた は　ポン に たおされた...";
+
+	case PLAYER_COUNTER_DEAD:
+		return u8"あなた の こうげき は ポン に カウンターされた！";
 
 	case PLAYER_VICTORY:
 		return u8"あなた　は　ポン　を　たおした！";
@@ -674,7 +700,7 @@ char* getText(Text text)
 		return u8"なにもおこらなかった...";
 
 	case GAME_OVER:
-		return u8"ゲームオーバ！\nEscキーを押して終了";
+		return u8"ゲームオーバー！\nEscキーを押して終了";
 
 	case STAGE_CLEAR:
 		return u8"ステージクリア！\nEscキーを押して終了";

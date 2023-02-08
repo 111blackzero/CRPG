@@ -4,9 +4,11 @@
 
 void enemy() //stage goto ni
 {
-    static int n = 0;
-    n++;
-    if(n%2 == 1)
+    if (rand()  % 4 == 0)
+    {
+        pon.action = DEFEND;
+    }
+    else if(rand() % 2 == 0)
     {
         pon.action = ATTACK;
     }
@@ -35,7 +37,19 @@ void turn_simulate()
 
 
         case DEFEND:
-        break;
+        if (hero.action == ATTACK)
+        {
+            SCOUNTER_GAMEOVER();
+            break;
+        }
+        else if(hero.action == DEFEND){
+            SCOUNTER_DEFEND();
+            break;
+        }
+        else {
+            SCOUNTER_IDLE();
+            break;
+        }
 
         case IDLE:
         if(hero.action == ATTACK)
@@ -96,8 +110,8 @@ int main(int argc, char** argv)
    // use appropriate location if you are using MacOS or Linux
    fptr = fopen("./output.txt","w");
 
-    pon.hp = 10;
-    hero.hp =30;
+    pon.hp = 5;
+    hero.hp =20;
     pon.action =IDLE;
     hero.action= IDLE;
     state = RUN;
