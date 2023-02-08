@@ -72,7 +72,7 @@ int main(int argc, char* args[])
 				//The dot that will be moving around on the screen
 				Pon pon;
 				pon.setTexture(&(textures[RAKKYO_L]));
-				//sounds[LSounds::HIGH21].playChunk();
+				sounds[LSounds::MUSIC1].playMusic();
 				//ゲーム内のテキスト
 				LText text;
 				text.loadText(getText(ENEMY_APPEARED), textColor);

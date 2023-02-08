@@ -10,8 +10,9 @@
 class LSounds {
 public:
 	enum Sounds{
-		MUSIC21,
-		MUSIC_MAX = MUSIC21,
+		MUSIC1,
+		//MUSIC2,
+		MUSIC_MAX = MUSIC1,
 		SCRATCH21,
 		HIGH21,
 		MEDIUM21,
