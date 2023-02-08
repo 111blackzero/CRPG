@@ -11,7 +11,7 @@ void enemy() //stage goto ni
     static bool seeded = false;
     if (seeded != true)
     {
-        srand(time(NULL));   // Initialization, should only be called once.
+        srand(11197);   // Initialization, should only be called once.
 
         seeded = true;
     }
@@ -22,7 +22,7 @@ void enemy() //stage goto ni
     {
         pon.action = DEFEND;
     }
-    else if(k % 2 == 0)
+    else if(k % 2 == 0 || k%3 == 0)
     {
         pon.action = ATTACK;
     }
