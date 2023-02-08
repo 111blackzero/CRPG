@@ -673,7 +673,7 @@ char* getText(Text text)
 		return u8"あなた　の　こうげき！";
 
 	case PLAYER_DEFEND:
-		return u8"あなた は ぼうぎょ の かまえ を とっている";
+		return u8"あなた は ぼうぎょ の かまえ を とった！";
 
 	case PLAYER_IDLE:
 		return u8"あなた は なにも しなかった...";
@@ -691,7 +691,7 @@ char* getText(Text text)
 		return u8"ポン　は　ダメージ　を　うけった";
 
 	case PLAYER_DEFEND_SUCCESS:
-		return u8"あなた　は　こうげき　から　み　を　まもった";
+		return u8"あなた　は　こうげき　から　み　を　まもった!";
 
 	case PLAYER_ATTACK_FAIL:
 		return u8"ポン　は　こうげき　から　み　を　まもった";

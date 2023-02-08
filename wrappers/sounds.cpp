@@ -34,8 +34,10 @@ std::string LSounds::getSoundPath(Sounds sound)
 {
 	switch (sound)
 	{
-		case MUSIC21:
-			return "resources/21/beat.wav";
+		case MUSIC1:
+			return "resources/sound/mega.wav";
+		//case MUSIC2:
+		//	return "resources/sound/.wav";
 
 		case SCRATCH21:
 			return "resources/21/scratch.wav";
@@ -130,7 +132,7 @@ int LSounds::mapSoundtoState(int sound)
 {
 	switch (sound)
 	{
-	case MUSIC21:
+	case MUSIC1:
 		return SDL_SCANCODE_9;
 
 	case SCRATCH21:
