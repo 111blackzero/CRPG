@@ -5,10 +5,14 @@ void action()
     //ユーザーが編集
     if(pon.action == ATTACK)
     {
-        hero.action = DEFEND;
+        hero.action = IDLE;
     }
-    else if(pon.action == IDLE)
+    else if(pon.action == DEFEND)
     {
-        hero.action = ATTACK;
+        hero.action = IDLE;
+    }
+    else if (pon.action == IDLE)
+    {
+        hero.action = IDLE;
     }
 }

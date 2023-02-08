@@ -4,23 +4,18 @@
 
 void enemy() //stage goto ni
 {
-    /*
-    static int n = 0;
-    n++;
-    if(n%3 == 1)
-    {
-        pon.action = ATTACK;
-    }
-    else if (n % 3 == 2)
+    if (rand()  % 4 == 0)
     {
         pon.action = DEFEND;
+    }
+    else if(rand() % 2 == 0)
+    {
+        pon.action = ATTACK;
     }
     else
     {
         pon.action = IDLE;
     }
-    */
-    pon.action = DEFEND;
 }
 
 void turn_simulate()
