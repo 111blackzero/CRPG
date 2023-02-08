@@ -1,15 +1,28 @@
 #include "api.h"
 #include "nagare.h"
 #include "user.c"
-#include <rand>
+#include <stdlib.h>
+#include <time.h>
+#include <stdbool.h>
+
 
 void enemy() //stage goto ni
 {
-    if (rand()  % 4 == 0)
+    static bool seeded = false;
+    if (seeded != true)
+    {
+        srand(time(NULL));   // Initialization, should only be called once.
+
+        seeded = true;
+    }
+    
+    int k = rand();
+    printf("%d\n", k);
+    if ( k% 4 == 0)
     {
         pon.action = DEFEND;
     }
-    else if(rand() % 2 == 0)
+    else if(k % 2 == 0)
     {
         pon.action = ATTACK;
     }
