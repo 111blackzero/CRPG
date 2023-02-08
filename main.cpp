@@ -320,7 +320,29 @@ int main(int argc, char* args[])
 						{
 							start = true;
 							nextDial = false;
+							textFrame = 0;
 						}
+
+						//Render red filled quad
+						SDL_Rect playRect = { 50, SCREEN_HEIGHT/2, SCREEN_WIDTH-100, SCREEN_HEIGHT/2-50 };
+						static bool playDir = 0;
+						static uint8_t playAlpha = 0xFF;
+						SDL_SetRenderDrawBlendMode(gRenderer, SDL_BLENDMODE_BLEND);
+						SDL_SetRenderDrawColor(gRenderer, 0x00, 0x00, 0x00, playAlpha);
+						if (playDir == 0)
+						{
+							playAlpha=playAlpha-3;
+							if (playAlpha <=2) { playDir = 1; }
+						}
+						else if (playDir == 1)
+						{
+							playAlpha=playAlpha+3;
+							if (playAlpha >= 0xFD) { playDir = 0; }
+						}
+
+						SDL_RenderFillRect(gRenderer, &playRect);
+
+
 					}
 					
 
