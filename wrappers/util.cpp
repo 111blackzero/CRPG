@@ -268,6 +268,9 @@ std::string getTexturePath(Textures texture)
 		case DEFEND_R:
 			return "resources/pon/defend_r.png";
 
+		case STARTMENU:
+			return "resources/start/image.png";
+
 		default:
 			std::cout << "FAIL";
 			return "FAILURE!!";

@@ -150,10 +150,11 @@ int main(int argc, char* args[])
 					static int currentTurn = 1;
 					static int currentDial = 1;
 					static bool gameEnd = false;
+					static bool start = false;
 
 
 					constexpr int MAX_DIAL = 3;
-					if (nextDial == true && !gameEnd )
+					if (nextDial == true && !gameEnd && start )
 					{
 						currentDial++;
 						textFrame = 0;
@@ -242,6 +243,7 @@ int main(int argc, char* args[])
 					SDL_RenderClear(gRenderer);
 
 					//Render objects
+
 					constexpr int FRAME_COEFF = 30;
 					pon.render(frame/ FRAME_COEFF);
 					HP.render(0, 0);
@@ -305,6 +307,19 @@ int main(int argc, char* args[])
 						{
 							textFrame = text.getWidth();
 							textFlag = false;
+						}
+					}
+
+					if (!start)
+					{
+						textures[STARTMENU].setHeight(SCREEN_HEIGHT);
+						textures[STARTMENU].setWidth(SCREEN_WIDTH);
+						textures[STARTMENU].render(0, 0);
+
+						if (nextDial == true)
+						{
+							start = true;
+							nextDial = false;
 						}
 					}
 					
