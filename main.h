@@ -17,5 +17,6 @@
 #include "wrappers/LWindow.h"
 #include "wrappers/text.h"
 #include "wrappers/ResultParser.h"
+#include "wrappers/effect.h"
 
 #include <Windows.h>

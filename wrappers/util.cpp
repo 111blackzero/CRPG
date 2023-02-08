@@ -332,10 +332,6 @@ bool loadSounds(std::vector<LSounds>* sounds)
 			printf("Failed to load music ,id :%d!\n", sound);
 			success = false;
 		}
-		else
-		{
-			std::cout << sound << "\n";
-		}
 	}
 
 	//load chunk
@@ -346,10 +342,6 @@ bool loadSounds(std::vector<LSounds>* sounds)
 		{
 			printf("Failed to load sound ,id :%d!\n", sound);
 			success = false;
-		}
-		else
-		{
-			std::cout << sound << "\n";
 		}
 	}
 
@@ -678,7 +670,7 @@ char* getText(Text text)
 
 
 	case PLAYER_ATTACK:
-		return u8"あなた は こうげき の しせい を とっている";
+		return u8"あなた　の　こうげき！";
 
 	case PLAYER_DEFEND:
 		return u8"あなた は ぼうぎょ の かまえ を とっている";
@@ -708,7 +700,7 @@ char* getText(Text text)
 		return u8"なにもおこらなかった...";
 
 	case GAME_OVER:
-		return u8"ゲームオーバ！\nEscキーを押して終了";
+		return u8"ゲームオーバー！\nEscキーを押して終了";
 
 	case STAGE_CLEAR:
 		return u8"ステージクリア！\nEscキーを押して終了";

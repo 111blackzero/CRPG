@@ -63,10 +63,6 @@ int main(int argc, char* args[])
 				//Set text color as black
 				SDL_Color textColor = { 255, 255, 255, 255 };
 
-				for (int i = 0; i < LSounds::SOUNDS_MAX + 1; i++)
-				{
-					std::cout << sounds[i].getSoundPath(static_cast<LSounds::Sounds>(i)) << "\n";
-				}
 				//Main loop flag
 				bool quit = false;
 
@@ -92,17 +88,36 @@ int main(int argc, char* args[])
 				{
 					printf("Unable to render hp texture!\n");
 				}
-				/*
-				//テスト用
-				bool textFlag = false;
-				static int textFrame = 0;
-				*/
+				
+				//エフェクトの定義
+				Effect effect;
+				effect.loadFromFile("resources/effect/ef.png");
 
+				constexpr int32_t FPS = 60;
+				int32_t tickInteval = 1000 / FPS; // frequency in Hz to period in ms
+				uint32_t lastUpdateTime = 0;
+				int32_t deltaTime = 0;
+
+
+				bool nextDial = false;
+				int textFrame = 0;
+
+
+				bool flashEnd = false;
 				//While application is running
 				while (!quit)
 				{
 					static int frame = 0;
-					bool nextDial = false;
+
+					uint32_t currentTime = SDL_GetTicks();
+					deltaTime = currentTime - lastUpdateTime;
+
+					int32_t timeToSleep = tickInteval - deltaTime;
+					if (timeToSleep > 0)
+					{
+						SDL_Delay(timeToSleep); // energy saving
+					}
+
 
 					//Handle events on queue
 					while (SDL_PollEvent(&e) != 0)
@@ -135,21 +150,27 @@ int main(int argc, char* args[])
 					static int currentTurn = 1;
 					static int currentDial = 1;
 					static bool gameEnd = false;
+
+
 					constexpr int MAX_DIAL = 3;
 					if (nextDial == true && !gameEnd )
 					{
 						currentDial++;
+						textFrame = 0;
 						if (currentDial > MAX_DIAL) { currentDial = 1; currentTurn++; };
 						if (currentTurn > content.size()) { currentTurn = content.size(); currentDial = MAX_DIAL; gameEnd = true; };
+						nextDial = false;
+						if (currentDial == 3) { flashEnd = false; }
+						
 					}
 					
 					
-					Text enemyAction = parseEnemyAction(content[(currentTurn - 1)][0]);
-					Text playerAction = parsePlayerAction(content[(currentTurn - 1)][1]);
-
+					static Text enemyAction = ENEMY_APPEARED; 
+					static Text playerAction = PLAYER_VICTORY;
 					//update enemy action
 					if (currentDial == 1)
 					{
+						enemyAction = parseEnemyAction(content[(currentTurn - 1)][0]);
 						//update animation
 						if (enemyAction == ENEMY_OFFENSIVE_POSTURE)
 						{
@@ -176,16 +197,19 @@ int main(int argc, char* args[])
 					//update player action
 					if (currentDial == 2)
 					{
-						
+						playerAction = parsePlayerAction(content[(currentTurn - 1)][1]);
 						//update dialogue
 						text.loadText(getText(playerAction), textColor);
 
+
+
 					}
 
+					static Text turnOutcome = IDLE_TURN;
 					//turn outcome
 					if (currentDial == 3)
-					{
-						Text turnOutcome = parseTurnOutcome(enemyAction, playerAction);
+					{ 
+						turnOutcome = parseTurnOutcome(enemyAction, playerAction);
 						//update animation
 						if (turnOutcome == PLAYER_ATTACK_SUCCESS ||
 							turnOutcome == PLAYER_DEFEND_SUCCESS ||
@@ -197,6 +221,7 @@ int main(int argc, char* args[])
 						{
 							pon.setTexture(&(textures[RAKKYO_L]));
 						}
+
 						
 						//update dialogue
 						text.loadText(getText(turnOutcome), textColor);
@@ -217,13 +242,61 @@ int main(int argc, char* args[])
 					SDL_RenderClear(gRenderer);
 
 					//Render objects
-					pon.render(frame/40);
+					constexpr int FRAME_COEFF = 30;
+					pon.render(frame/ FRAME_COEFF);
 					HP.render(0, 0);
+
+
+					static int effect_frame = 0;
+					if (playerAction == PLAYER_ATTACK)
+					{
+						if (effect_frame < 4 * 120)
+						{
+							effect_frame++;
+							SDL_Rect effectClip = { (effect.getWidth() / 5) * (effect_frame / 10), 0, effect.getWidth() / 5, effect.getHeight() };
+							effect.render(SCREEN_WIDTH / 2 - effect.getWidth() / 3, 0, &effectClip);
+						}
+					}
+					else {
+						effect_frame = 0;
+					}
+
+					if (turnOutcome == PLAYER_ATTACK_SUCCESS)
+					{
+
+						//Render red filled quad
+						SDL_Rect fillRect = { 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT};
+						static int32_t flashFrame = 0;
+						if (!flashEnd)
+						{
+							if (flashFrame % 9 ==0 || flashFrame % 9 == 1|| flashFrame % 9 == 2)
+							{
+								SDL_SetRenderDrawBlendMode(gRenderer, SDL_BLENDMODE_BLEND);
+								SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0xFF);
+							}
+							else
+							{
+
+								SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0x00);
+							}
+							flashFrame++;
+
+							if (flashFrame == 50)
+							{
+								flashFrame = 0;
+								flashEnd = true;
+
+								SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0xFF, 0x00);
+							}
+						}
+						SDL_RenderFillRect(gRenderer, &fillRect);
+					}
+
 					
 					//テスト用
 					text.renderTextbox();
 					static bool textFlag = true;
-					static int textFrame = 0;
+					if (textFrame == 0) { textFlag = true; };
 					text.renderText(textFrame / 6);
 
 					if (textFlag) {
@@ -243,10 +316,12 @@ int main(int argc, char* args[])
 					++frame;
 
 					//Cycle animation
-					if (frame / 40 >= 3)
+					if (frame/FRAME_COEFF >= 4)
 					{
 						frame = 0;
 					}
+
+					lastUpdateTime = currentTime;
 				}
 			}
 
