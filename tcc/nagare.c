@@ -1,6 +1,7 @@
 #include "api.h"
 #include "nagare.h"
 #include "user.c"
+#include <rand>
 
 void enemy() //stage goto ni
 {

@@ -150,10 +150,11 @@ int main(int argc, char* args[])
 					static int currentTurn = 1;
 					static int currentDial = 1;
 					static bool gameEnd = false;
+					static bool start = false;
 
 
 					constexpr int MAX_DIAL = 3;
-					if (nextDial == true && !gameEnd )
+					if (nextDial == true && !gameEnd && start )
 					{
 						currentDial++;
 						textFrame = 0;
@@ -242,6 +243,7 @@ int main(int argc, char* args[])
 					SDL_RenderClear(gRenderer);
 
 					//Render objects
+
 					constexpr int FRAME_COEFF = 30;
 					pon.render(frame/ FRAME_COEFF);
 					HP.render(0, 0);
@@ -306,6 +308,41 @@ int main(int argc, char* args[])
 							textFrame = text.getWidth();
 							textFlag = false;
 						}
+					}
+
+					if (!start)
+					{
+						textures[STARTMENU].setHeight(SCREEN_HEIGHT);
+						textures[STARTMENU].setWidth(SCREEN_WIDTH);
+						textures[STARTMENU].render(0, 0);
+
+						if (nextDial == true)
+						{
+							start = true;
+							nextDial = false;
+							textFrame = 0;
+						}
+
+						//Render red filled quad
+						SDL_Rect playRect = { 50, SCREEN_HEIGHT/2, SCREEN_WIDTH-100, SCREEN_HEIGHT/2-50 };
+						static bool playDir = 0;
+						static uint8_t playAlpha = 0xFF;
+						SDL_SetRenderDrawBlendMode(gRenderer, SDL_BLENDMODE_BLEND);
+						SDL_SetRenderDrawColor(gRenderer, 0x00, 0x00, 0x00, playAlpha);
+						if (playDir == 0)
+						{
+							playAlpha=playAlpha-3;
+							if (playAlpha <=2) { playDir = 1; }
+						}
+						else if (playDir == 1)
+						{
+							playAlpha=playAlpha+3;
+							if (playAlpha >= 0xFD) { playDir = 0; }
+						}
+
+						SDL_RenderFillRect(gRenderer, &playRect);
+
+
 					}
 					
 

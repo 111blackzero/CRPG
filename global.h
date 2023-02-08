@@ -49,6 +49,7 @@ enum Textures
 	DOT26,
 	WINDOW35,
 
+	STARTMENU,
 	RAKKYO_L,
 	RAKKYO_M,
 	RAKKYO_R,
