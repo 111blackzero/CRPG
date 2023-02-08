@@ -90,6 +90,42 @@ void SIDLE()
     return;
 }
 
+void SCOUNTER_GAMEOVER()
+{
+    state = GAMEOVER;
+    //file
+    char output[] = "DEFEND,COUNTER_DEAD,";
+    printf("%s", output);
+    printf("%d\n", pon.hp);
+    fprintf(fptr, "%s", output);
+    fprintf(fptr, "%d\n", pon.hp);
+    return;
+}
+
+void SCOUNTER_DEFEND()
+{
+    //file
+    char output[] = "DEFEND,DEFENDED,";
+    printf("%s", output);
+    printf("%d\n", pon.hp);
+    fprintf(fptr, "%s", output);
+    fprintf(fptr, "%d\n", pon.hp);
+
+    return;
+}
+
+void SCOUNTER_IDLE()
+{
+    //file
+    char output[] = "DEFEND,IDLE,";
+    printf("%s", output);
+    printf("%d\n", pon.hp);
+    fprintf(fptr, "%s", output);
+    fprintf(fptr, "%d\n", pon.hp);
+
+    return;
+}
+
 void STIMEUP()
 {
     state = TIMEUP;
